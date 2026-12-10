@@ -3,6 +3,11 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Explore our': 'আমাদের', 'diagnostic services': 'ডায়াগনস্টিক সেবাসমূহ', 'View All': 'সব দেখুন',
+    'Accurate tests, modern imaging and experienced specialist chambers under one roof, with reports you can trust and doctors who explain them.': 'নির্ভুল পরীক্ষা, আধুনিক ইমেজিং আর অভিজ্ঞ বিশেষজ্ঞ ডাক্তারের চেম্বার, সবকিছু এক ছাদের নিচে। নির্ভরযোগ্য রিপোর্ট, আর ডাক্তার নিজেই বুঝিয়ে দেবেন।',
+    'Pathology & Blood Tests': 'প্যাথলজি ও রক্ত পরীক্ষা', 'Digital X-ray': 'ডিজিটাল এক্স-রে', 'Ultrasonography': 'আল্ট্রাসনোগ্রাফি',
+    'ECG & Echocardiography': 'ইসিজি ও ইকোকার্ডিওগ্রাফি', 'CT Scan & MRI': 'সিটি স্ক্যান ও এমআরআই', 'Health Check-up Packages': 'হেলথ চেকআপ প্যাকেজ',
+    'Specialist Doctor Chambers': 'বিশেষজ্ঞ ডাক্তারের চেম্বার', 'Hormone & Thyroid Tests': 'হরমোন ও থাইরয়েড পরীক্ষা', 'Home Sample Collection': 'বাসা থেকে নমুনা সংগ্রহ',
     // brand & navigation
     'HOSPITAL': 'হাসপাতাল', 'Main': 'প্রধান মেনু', 'Departments': 'বিভাগসমূহ', 'Centres of Excellence': 'সেন্টার অব এক্সিলেন্স',
     'Visitors': 'দর্শনার্থী', 'Visiting hours & guidelines': 'দর্শনের সময় ও নির্দেশিকা', 'Find a doctor': 'ডাক্তার খুঁজুন',
