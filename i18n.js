@@ -3,6 +3,16 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Trusted & proven': 'বিশ্বস্ত ও পরীক্ষিত', 'Happy Patients': 'সন্তুষ্ট রোগী', 'Years of Excellence': 'বছরের অভিজ্ঞতা', 'Tests Delivered': 'সম্পন্ন পরীক্ষা', '50k+': '৫০,০০০+',
+    'Service': 'সেবা', 'Our Diagnostic Services': 'আমাদের ডায়াগনস্টিক সেবাসমূহ',
+    'Complete blood count, sugar, lipid, liver and kidney panels from a fully automated lab, with same-day reports.': 'সম্পূর্ণ স্বয়ংক্রিয় ল্যাবে সিবিসি, সুগার, লিপিড, লিভার ও কিডনি পরীক্ষা, একই দিনে রিপোর্ট।',
+    'Low-dose digital X-ray of chest, bones and joints, read by experienced radiologists.': 'বুক, হাড় ও জয়েন্টের লো-ডোজ ডিজিটাল এক্স-রে, অভিজ্ঞ রেডিওলজিস্টের রিপোর্টসহ।',
+    'Whole abdomen, pregnancy and Doppler scans on modern 4D machines, with female sonologists available.': 'আধুনিক ৪ডি মেশিনে হোল অ্যাবডোমেন, প্রেগন্যান্সি ও ডপলার স্ক্যান, নারী সনোলজিস্টের সুবিধাসহ।',
+    'Heart checks including ECG, echo and stress tests, reviewed by cardiologists.': 'ইসিজি, ইকো ও স্ট্রেস টেস্টসহ হৃদ্‌যন্ত্রের পরীক্ষা, কার্ডিওলজিস্টের পর্যালোচনায়।',
+    'High-resolution CT and MRI imaging for accurate diagnosis of the brain, spine and body.': 'মস্তিষ্ক, মেরুদণ্ড ও শরীরের নির্ভুল রোগনির্ণয়ে উচ্চ রেজোলিউশনের সিটি ও এমআরআই।',
+    'Affordable full-body packages for adults, seniors, women and corporate teams.': 'প্রাপ্তবয়স্ক, প্রবীণ, নারী ও প্রতিষ্ঠানের জন্য সাশ্রয়ী ফুল-বডি চেকআপ প্যাকেজ।',
+    'Consult medicine, gynae, child, heart and diabetes specialists in daily evening chambers.': 'মেডিসিন, গাইনি, শিশু, হৃদ্‌রোগ ও ডায়াবেটিস বিশেষজ্ঞের সাথে প্রতিদিন সন্ধ্যায় চেম্বারে পরামর্শ।',
+    'Book online and our trained phlebotomist collects your sample at home, with reports by email.': 'অনলাইনে বুক করুন, প্রশিক্ষিত টেকনোলজিস্ট বাসায় এসে নমুনা নেবেন, রিপোর্ট পাবেন ইমেইলে।',
     'Explore our': 'আমাদের', 'diagnostic services': 'ডায়াগনস্টিক সেবাসমূহ', 'View All': 'সব দেখুন',
     'Accurate tests, modern imaging and experienced specialist chambers under one roof, with reports you can trust and doctors who explain them.': 'নির্ভুল পরীক্ষা, আধুনিক ইমেজিং আর অভিজ্ঞ বিশেষজ্ঞ ডাক্তারের চেম্বার, সবকিছু এক ছাদের নিচে। নির্ভরযোগ্য রিপোর্ট, আর ডাক্তার নিজেই বুঝিয়ে দেবেন।',
     'Pathology & Blood Tests': 'প্যাথলজি ও রক্ত পরীক্ষা', 'Digital X-ray': 'ডিজিটাল এক্স-রে', 'Ultrasonography': 'আল্ট্রাসনোগ্রাফি',
