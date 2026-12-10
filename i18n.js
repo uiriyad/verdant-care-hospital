@@ -3,6 +3,12 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Trusted diagnostic care with advanced technology and expert support': 'আধুনিক প্রযুক্তি আর বিশেষজ্ঞের সহায়তায় আস্থার ডায়াগনস্টিক সেবা',
+    'Verdant Care is a diagnostic centre in Riverside with an automated lab, modern imaging and specialist doctor chambers, so you get accurate reports and clear advice in one visit.': 'ভার্ড্যান্ট কেয়ার রিভারসাইডের একটি ডায়াগনস্টিক সেন্টার। স্বয়ংক্রিয় ল্যাব, আধুনিক ইমেজিং আর বিশেষজ্ঞ ডাক্তারের চেম্বার, এক ভিজিটেই নির্ভুল রিপোর্ট ও স্পষ্ট পরামর্শ।',
+    'Choose a specialist doctor for your health needs.': 'আপনার প্রয়োজন অনুযায়ী বিশেষজ্ঞ ডাক্তার বেছে নিন।', 'Make an appointment online in a minute.': 'এক মিনিটেই অনলাইনে অ্যাপয়েন্টমেন্ট নিন।',
+    'Patient portal': 'পেশেন্ট পোর্টাল', 'Your appointments and reports in one place.': 'আপনার অ্যাপয়েন্টমেন্ট ও রিপোর্ট এক জায়গায়।',
+    'Home sample collection': 'বাসা থেকে নমুনা সংগ্রহ', 'Give samples from home or ask us any query.': 'বাসা থেকে নমুনা দিন বা যেকোনো প্রশ্ন করুন।',
+    'Lab tests': 'ল্যাব টেস্ট', 'Check out our lab tests.': 'আমাদের ল্যাব টেস্টগুলো দেখুন।',
     'Trusted & proven': 'বিশ্বস্ত ও পরীক্ষিত', 'Happy Patients': 'সন্তুষ্ট রোগী', 'Years of Excellence': 'বছরের অভিজ্ঞতা', 'Tests Delivered': 'সম্পন্ন পরীক্ষা', '50k+': '৫০,০০০+',
     'Service': 'সেবা', 'Our Diagnostic Services': 'আমাদের ডায়াগনস্টিক সেবাসমূহ',
     'Complete blood count, sugar, lipid, liver and kidney panels from a fully automated lab, with same-day reports.': 'সম্পূর্ণ স্বয়ংক্রিয় ল্যাবে সিবিসি, সুগার, লিপিড, লিভার ও কিডনি পরীক্ষা, একই দিনে রিপোর্ট।',
