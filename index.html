@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Care Hospital</title>
+<meta name="claude:search" content="A complete website for a fictional hospital, Verdant Care Hospital, with a home page, centres of excellence, departments, a searchable doctor directory, visitor information, patient stories and contact details. The site reads in Bangla by default with an English toggle. Visitors can book an appointment through a multi-step form that saves requests in their browser. Green and cream design with a serif headline over a faded photo of the hospital entrance, accreditation badges, and illustrated wards and doctor portraits, similar to a modern private hospital homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, reassuring hospital site.
+   IDEA: a hospital's front desk: everything one tap from the hotline and the booking desk.
+   PICTURE: illustrated glass-tower campus in daylight, with illustrated doctors and wards.
+   COLOUR and TYPE: hospital green #098633 with deep green #033812, emergency red accent; DM Sans.
+   LAYOUT: 1200px container, pill navigation, hero slider, bento, card grids, deep green footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1510);--ink:light-dark(#1d2a22,#dfe9e2);--muted:light-dark(#5d6a62,#9db0a4);
+--head:light-dark(#033812,#d6f0df);--green:#098633;--green-h:#07702a;--red:#e30613;--red-soft:light-dark(#ffe8e8,#3a1414);
+--card:light-dark(#f4f9f5,#132219);--mint:light-dark(#e7f4eb,#16291d);--circle:light-dark(#d7ede0,#1f3a29);--pink:light-dark(#ffe9ea,#2e1a1d);
+--line:light-dark(#dfe9e2,#22382a);--pill:light-dark(#f4f6f4,#15241b);--field:light-dark(#fff,#0f1c14);--footer:#011d0b;--r:24px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid #46c06f;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1248px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;font-size:17px;font-weight:500;letter-spacing:.3px;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-h);box-shadow:0 8px 20px rgba(9,134,51,.25)}
+.btn-r{background:var(--red-soft);color:var(--red);border:1.5px solid #f37a7b}.btn-o{border:1.5px solid var(--green);color:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+.hd{display:flex;align-items:center;gap:20px;height:96px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo b{display:block;font-size:22px;font-weight:700;color:var(--green);line-height:1;letter-spacing:-.3px}
+.logo small{display:block;font-size:12.5px;font-weight:600;color:var(--head);letter-spacing:.4px;margin-top:3px}
+nav.main{display:flex;align-items:center;gap:6px;background:var(--pill);border-radius:999px;padding:5px 12px;margin:0 auto}
+nav.main>div{position:relative}
+nav.main a.nl,nav.main button.nl{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;font-size:15.5px;font-weight:500;white-space:nowrap}
+nav.main .nl:hover,nav.main .nl.on{color:var(--green)}
+.dd{position:absolute;top:calc(100% + 8px);left:0;min-width:250px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,40,15,.12);display:none}
+nav.main>div:hover .dd,nav.main>div:focus-within .dd,nav.main>div.open .dd{display:block}
+.dd a{display:block;padding:9px 12px;border-radius:10px;font-size:15px}.dd a:hover{background:var(--card);color:var(--green)}
+.emg{display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:999px;height:60px;padding:0 24px 0 20px;flex:none}
+.emg span{display:flex;flex-direction:column;line-height:1}.emg small{font-size:12.5px;margin-bottom:4px}.emg strong{font-size:22px;letter-spacing:1.2px}
+.burger{display:none;flex:none;width:48px;height:48px;border-radius:14px;background:var(--pill);place-items:center;font-size:24px;color:var(--head)}
+/* language toggle + Bangla typography */
+.lang{flex:none;min-width:64px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--green);color:var(--green);font-weight:600;font-size:15px;font-family:'Hind Siliguri','DM Sans',sans-serif}
+.lang:hover{background:var(--green);color:#fff}
+html[lang=bn] body{font-family:'Hind Siliguri','DM Sans',system-ui,sans-serif;line-height:1.7}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3,html[lang=bn] h4{letter-spacing:0;line-height:1.4}
+html[lang=bn] .hero2 h1{font-family:'Noto Serif Bengali','Source Serif 4',serif;font-weight:500;line-height:1.35;font-size:clamp(32px,3.6vw,50px)}
+html[lang=bn] .sh h2,html[lang=bn] .ph h1{font-weight:600;line-height:1.4}
+html[lang=bn] .hero2 .sub{line-height:1.7}
+html[lang=bn] .btn{letter-spacing:0;font-weight:600}
+html[lang=bn] .cc span,html[lang=bn] .fc a,html[lang=bn] nav.main .nl{line-height:1.45}
+html[lang=bn] .eb{font-weight:600;letter-spacing:0}
+html[lang=bn] .emg small{font-size:13px}
+/* hero (reference layout) */
+.hero2{background:light-dark(#f4f1ea,#111c15);background:linear-gradient(180deg,light-dark(#f4f1ea,#111c15) 0%,light-dark(#f4f1ea,#111c15) 78%,var(--bg) 100%)}
+.hwrap{position:relative;max-width:1440px;margin:0 auto;min-height:540px;display:flex;align-items:center}
+.htext{position:relative;z-index:1;width:min(560px,46%);margin-left:max(24px,calc((100% - 1200px)/2))}
+.hero2 h1{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.12;letter-spacing:-.6px;color:var(--head);text-wrap:balance}
+.hero2 .sub{margin-top:22px;max-width:470px;font-size:19px;line-height:1.5;font-weight:500;color:light-dark(#1f2f26,#c9d8ce)}
+.btn-hero{margin-top:36px;min-height:56px;padding:0 34px;font-size:18px;font-weight:600;box-shadow:0 10px 24px rgba(9,134,51,.28)}
+.himg{position:absolute;right:0;top:0;bottom:0;width:58%;background:url('assets/hero-building.jpg') 62% 40%/cover no-repeat;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 18%,#000 42%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 18%,#000 42%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect}
+.accr{text-align:center;padding:26px 24px 64px}
+.accr>p:first-child{font-size:16px;font-weight:500;color:var(--head)}
+.acc-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:18px}
+.acc{width:150px;height:104px;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(20,40,30,.08),0 0 0 1px rgba(20,40,30,.05);display:grid;place-items:center;padding:10px}
+.acc svg{width:100%;height:auto;font-family:'DM Sans',sans-serif}
+@media(max-width:860px){.hwrap{flex-direction:column;min-height:0}.himg{position:relative;width:100%;height:340px;order:-1;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent);mask-image:linear-gradient(180deg,#000 65%,transparent)}.htext{width:auto;margin:0;padding:0 24px}.accr{padding-top:40px}}
+@media(max-width:600px){.hero2 .sub{font-size:17px}.acc{width:calc(50% - 12px);max-width:160px;height:84px}.acc-row{gap:14px}}
+/* hero */
+.hero{position:relative;padding:8px 0 30px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px;min-height:520px}
+.hero h1{font-size:clamp(34px,4.4vw,60px);line-height:1.14;font-weight:700;letter-spacing:-.5px;color:var(--head);text-wrap:balance}
+.hero h1 span{color:var(--green)}
+.hero p.sub{margin-top:24px;max-width:560px;font-size:18px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}
+.art{height:100%;min-height:420px;display:flex;align-items:center}
+.art svg{width:100%;height:auto;max-height:520px}
+.hbar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:20px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stats strong{display:block;font-size:34px;line-height:1;font-weight:600;color:var(--head)}.stats span{display:block;margin-top:10px;color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:14px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:20px;color:var(--head)}
+.ctl button:hover{border-color:var(--green);color:var(--green)}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:var(--circle);transition:width .3s}.dots i.on{width:26px;background:var(--green)}
+/* sections */
+section.s{padding:84px 0}
+.sh{text-align:center;margin-bottom:48px}
+.eb{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--green)}
+.eb::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+.sh h2,.ph h1{margin-top:12px;font-size:clamp(28px,3.4vw,42px);line-height:1.2;font-weight:600;color:var(--head);text-wrap:balance}
+.sh p{max-width:640px;margin:14px auto 0;color:var(--muted)}
+.cb{display:flex;justify-content:center;margin-top:44px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
+/* bento */
+.bento{display:grid;max-width:1106px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:220px 129px 220px;gap:24px}
+.bc{border-radius:var(--r);overflow:hidden;position:relative}
+.bc svg{width:100%;height:100%;display:block}
+.bc h3{font-size:23px;line-height:1.25;font-weight:600;color:var(--head)}
+.bc p{font-size:15.5px;color:var(--ink)}
+.bl{background:var(--mint);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.b1{grid-row:1/span 2}.b2{grid-row:3}.b3{grid-column:2;grid-row:1/span 3}.b4{grid-column:3;grid-row:1}.b5{grid-column:3;grid-row:2/span 2;background:var(--pink)}
+.b3 .ov{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(180deg,rgba(14,90,45,.75),rgba(14,90,45,0) 35%,rgba(14,90,45,0) 60%,rgba(10,80,40,.85))}
+.b3 h3{color:#fff}.b3 p{color:#fff;font-size:17px}
+/* centres */
+.cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.cc{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:188px;border-radius:22px;background:var(--card);padding:26px;transition:transform .2s,box-shadow .2s,background .2s}
+.cc .ic{font-size:46px;color:var(--head)}
+.cc span{font-size:17.5px;line-height:1.3;color:var(--ink)}
+.ar{position:absolute;top:26px;right:24px;width:36px;height:36px;border-radius:50%;background:var(--circle);display:grid;place-items:center;font-size:18px;color:var(--head)}
+.cc:hover,.cc.hl{background:var(--green)}.cc:hover .ic,.cc:hover span,.cc.hl .ic,.cc.hl span{color:#fff}.cc:hover .ar,.cc.hl .ar{background:#fff;color:var(--green)}
+.cc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(9,134,51,.2)}
+/* app */
+.ag{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(0,1fr);gap:24px}
+.ai{border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#e9f5ec,#cfe9d8);min-height:560px;display:grid;place-items:center;position:relative}
+.ac{background:var(--card);border-radius:var(--r);padding:40px 34px;display:flex;flex-direction:column;gap:30px}
+.ac h2{font-size:clamp(28px,3vw,40px);line-height:1.25;font-weight:600;color:var(--head)}
+.ac ul{list-style:none;display:grid;gap:8px}.ac li{display:flex;gap:10px;font-size:17.5px;color:var(--head)}.ac li::before{content:'•'}
+.dl{display:flex;gap:30px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.qr{width:140px;height:140px;border-radius:18px;background:#fff;padding:12px;flex:none}.qr svg{width:100%;height:100%}
+.badges{display:grid;gap:16px}
+.bdg{display:flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:12px;height:58px;padding:0 20px;min-width:196px}
+.bdg svg{width:26px;height:26px}.bdg small{display:block;font-size:11px;line-height:1}.bdg b{display:block;font-size:21px;font-weight:600;line-height:1.1}
+/* phone */
+.phone{width:240px;height:480px;border-radius:38px;background:#111;padding:10px;box-shadow:0 30px 60px rgba(0,60,25,.3);position:relative;z-index:1}
+.scr{width:100%;height:100%;border-radius:30px;background:#f2f8f4;overflow:hidden;display:flex;flex-direction:column;color:#1d2a22}
+.scr .top{background:var(--green);color:#fff;padding:26px 16px 14px;font-size:13px;font-weight:600}
+.scr .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.scr .grid div{background:#fff;border-radius:12px;padding:12px 8px;font-size:10.5px;text-align:center;color:#033812}
+.scr .grid svg{display:block;margin:0 auto 6px;font-size:22px;color:var(--green)}
+.scr .care{margin:auto 12px 14px;background:#033812;color:#fff;border-radius:12px;padding:10px;text-align:center;font-size:11px}
+.float{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px rgba(0,60,25,.15);font-size:13px;color:#1d2a22;display:flex;gap:10px;align-items:center;z-index:2}
+.float svg{font-size:22px;color:var(--green)}
+/* doctors */
+.dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dc{display:block;text-align:left;width:100%}
+.dc .ph{border-radius:22px;overflow:hidden;background:var(--card);aspect-ratio:284/354}
+.dc .ph svg{width:100%;height:100%;display:block;transition:transform .4s}.dc:hover .ph svg{transform:scale(1.04)}
+.dc .inf{margin-top:14px;border-radius:16px;background:var(--card);padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dc h4{font-size:16px;font-weight:600;color:var(--head)}.dc p{font-size:14px;color:var(--muted)}
+.dc .ar{position:static;flex:none}
+/* stories */
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.st{position:relative;display:block;width:100%;aspect-ratio:384/553;border-radius:26px;overflow:hidden;text-align:left;color:#fff}
+.st svg.bgx{position:absolute;inset:0;width:100%;height:100%}
+.st::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,134,51,0) 55%,rgba(9,110,45,.6) 78%,rgba(8,110,42,.95))}
+.play{position:absolute;z-index:1;left:30px;top:30px;width:64px;height:64px;border-radius:50%;background:var(--green);border:3px solid rgba(255,255,255,.85);display:grid;place-items:center}
+.play::before{content:'';margin-left:5px;border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.cap{position:absolute;z-index:1;left:30px;right:24px;bottom:32px}.cap h4{font-size:22px;font-weight:600}.cap p{margin-top:4px}
+/* partners */
+.pr{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.pl{width:210px;height:76px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:var(--head);background:var(--bg)}
+.pl svg{font-size:28px;color:var(--green)}
+/* pages */
+.ph{padding:56px 0 36px;text-align:center;background:linear-gradient(180deg,var(--mint),transparent)}
+.ph p{max-width:640px;margin:12px auto 0;color:var(--muted)}
+.crumb{font-size:14px;color:var(--muted)}.crumb a{color:var(--green)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--head)}
+input,select,textarea{font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(9,134,51,.15)}
+.err{color:var(--red);font-size:13px;font-weight:400;min-height:0}
+.tools .fld{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--card);border-radius:var(--r);padding:32px}
+.panel h3{font-size:22px;font-weight:600;color:var(--head);margin-bottom:12px}
+.panel+.panel{margin-top:20px}
+.list{display:grid;gap:10px;list-style:none}.list li{display:flex;gap:10px}.list li svg{color:var(--green);margin-top:4px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form .full{grid-column:1/-1}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;background:var(--field)}
+.slot.on{background:var(--green);color:#fff;border-color:var(--green)}.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:400;color:var(--ink)}.check input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--green)}
+.ok{background:var(--mint);border-radius:var(--r);padding:32px;text-align:center}
+.ok .big{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 14px}
+.appt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px}
+.appt b{color:var(--head)}.appt button{color:var(--red);font-size:14px;min-height:44px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}.tbl th{color:var(--head)}
+.tbl td:last-child{text-align:right;white-space:nowrap}
+.dprof{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:start}
+.dprof .ph2{border-radius:var(--r);overflow:hidden;background:var(--card)}
+.dprof h2{font-size:34px;color:var(--head);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tags span{background:var(--mint);color:var(--head);border-radius:999px;padding:6px 14px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+.deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dep{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.dep h4{font-size:18px;color:var(--head);font-weight:600}.dep p{font-size:14.5px;color:var(--muted)}
+.dep a{margin-top:auto;color:var(--green);font-weight:500;font-size:15px}
+/* modal */
+.mod{position:fixed;inset:0;z-index:80;background:rgba(1,29,11,.6);display:none;place-items:center;padding:20px}
+.mod.on{display:grid}
+.mbox{background:var(--bg);border-radius:var(--r);max-width:560px;width:100%;padding:32px;position:relative}
+.mbox .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--card);font-size:20px;display:grid;place-items:center}
+.mbox blockquote{font-size:19px;line-height:1.55;color:var(--head);margin:16px 0}
+/* footer */
+footer{background:var(--footer);color:#e8efe9;padding-top:76px;margin-top:40px}
+.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:24px}
+footer .logo b{color:#3bd26b}footer .logo small{color:#e8efe9}
+.fb p{margin-top:36px;max-width:320px}
+.soc{display:flex;gap:14px;margin-top:36px}.soc a{width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:19px;color:#fff}
+.fc h5{font-size:15px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;margin-bottom:20px;color:#fff}
+.fc a,.fc p{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#e8efe9}.fc a:hover{color:#7fd29b}
+.fc i{width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:14px;color:#fff;flex:none}
+.fbt{margin-top:48px;border-top:1px solid #0e351c;padding:30px 0;text-align:center;font-size:14px}
+/* responsive */
+@media(max-width:1180px){nav.main .nl{padding:9px 9px;font-size:15px}.emg{padding:0 18px 0 16px}}
+@media(max-width:1080px){
+ .lang{margin-left:auto}
+ .burger{display:grid;margin-left:auto}.emg{margin-left:auto}.burger{margin-left:0}
+ nav.main{position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;border-radius:22px;padding:10px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,40,15,.15);display:none;max-height:calc(100vh - 110px);overflow:auto}
+ .navopen nav.main{display:flex}
+ .dd{position:static;display:none;box-shadow:none;border:0;padding:0 0 0 12px}
+ nav.main>div:hover .dd,nav.main>div:focus-within .dd{display:none}nav.main>div.open .dd{display:block}
+ nav.main .nl{width:100%;justify-content:space-between;min-height:48px}
+ .slide{grid-template-columns:1fr;min-height:0}.art{min-height:0;order:-1}.art svg{max-height:340px}
+ .cg{grid-template-columns:repeat(3,minmax(0,1fr))}.dg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ag,.two,.dprof{grid-template-columns:1fr}.ai{min-height:440px}.sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fg{grid-template-columns:1fr 1fr}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .hd{height:76px;gap:10px}.logo b{font-size:18px}.logo small{font-size:11px}.logo svg{width:38px;height:38px}
+ .emg{height:48px;padding:0 14px;gap:8px}.emg small{display:none}.emg strong{font-size:16px;letter-spacing:.5px}
+ section.s{padding:56px 0}.hero p.sub{font-size:16px}.acts{gap:12px}.btn{min-height:50px;padding:0 22px;font-size:16px}
+ .stats{gap:24px}.stats strong{font-size:28px}
+ .bento{grid-template-columns:1fr;grid-template-rows:none}.bc{grid-column:auto!important;grid-row:auto!important}
+ .b1,.b5{height:300px}.b3{height:460px}.bl{gap:24px}
+ .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cc{height:170px;padding:20px}.cc span{font-size:15px}.ar{top:18px;right:16px}
+ .dg{gap:14px}.dc h4{font-size:14.5px}.dc p{font-size:13px}.dc .inf{padding:12px}.dc .inf .ar{display:none}
+ .sg{grid-template-columns:1fr}.st{aspect-ratio:4/5}
+ .form{grid-template-columns:1fr}.panel{padding:22px}.fg{grid-template-columns:1fr}.deps{grid-template-columns:1fr}
+ .ac{padding:28px 22px}}
+@media(max-width:400px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a href="#home" class="logo" aria-label="Verdant Care Hospital home"><svg width="46" height="46" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="14" fill="#098633"/><path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/><path d="M33 33c-1-6 3-11 9-12 0 6-3 11-9 12z" fill="#7fe0a0"/></svg><span><b>Verdant Care</b><small>HOSPITAL</small></span></a>
+ <nav class="main" id="nav" aria-label="Main">
+  <div><button class="nl" data-dd>Departments <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="ddDept"></div></div>
+  <div><a class="nl" href="#centres" data-r="centres">Centres of Excellence</a></div>
+  <div><button class="nl" data-dd>Visitors <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd"><a href="#visitors">Visiting hours &amp; guidelines</a><a href="#doctors">Find a doctor</a><a href="#book">Book an appointment</a><a href="#stories">Patient stories</a></div></div>
+  <div><button class="nl" data-dd>About <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd"><a href="#about">About the hospital</a><a href="#about-partners">Partners</a><a href="#contact">Locations &amp; contact</a></div></div>
+  <div><a class="nl" href="#contact" data-r="contact">Contact us</a></div>
+ </nav>
+ <a href="#emergency" class="emg"><svg class="i" viewBox="0 0 24 24" style="font-size:22px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Emergency</small><strong>555-0100</strong></span></a>
+ <button class="lang" id="langBtn" type="button">EN</button>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="app"></main>
+
+<div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div class="fb"><a href="#home" class="logo"><svg width="46" height="46" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="14" fill="#098633"/><path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/><path d="M33 33c-1-6 3-11 9-12 0 6-3 11-9 12z" fill="#7fe0a0"/></svg><span><b>Verdant Care</b><small>HOSPITAL</small></span></a>
+   <p>Advanced tertiary care backed by experienced specialists, modern facilities, and patient-focused services.</p>
+   <div class="soc"><a href="#home" aria-label="Video channel"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></a><a href="#home" aria-label="Professional network"><svg class="i" viewBox="0 0 24 24"><path d="M6 10v8M6 6v.01M10 18v-8M10 13a4 4 0 0 1 8 0v5"/></svg></a><a href="#home" aria-label="Social page"><svg class="i" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8.5c0-1 .4-1.5 1.5-1.5H17.5V4.3A20 20 0 0 0 15 4c-2.5 0-4 1.5-4 4.2V10H8v3h3v8"/></svg></a><a href="#home" aria-label="Photo feed"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></a></div>
+  </div>
+  <div class="fc"><h5>Hospital</h5><a href="#about">About us</a><a href="#centres">Centres of Excellence</a><a href="#departments">Departments</a><a href="#about-careers">Careers</a><a href="#contact">Contact us</a><a href="#contact">Locations</a></div>
+  <div class="fc"><h5>Patient care</h5><a href="#doctors">Find a doctor</a><a href="#book">Book appointment</a><a href="#appointments">My appointments</a><a href="#visitors">Visitors &amp; patients</a><a href="#stories">Patient stories</a></div>
+  <div class="fc"><h5>Contact</h5><a href="#emergency"><i><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>555-0100</a><a href="#contact"><i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>hello@verdantcare.example</a><p><i><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>100 Greenway Avenue, Riverside</p></div>
+ </div>
+ <div class="fbt">Verdant Care Hospital © <span id="yr"></span>. All rights reserved. Fictional hospital; names, numbers and people are placeholders.</div>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const ARR=I('<path d="M7 17L17 7M8 7h9v9"/>'),RA=I('<path d="M5 12h14M13 6l6 6-6 6"/>'),CHK=I('<path d="M5 12l5 5 9-10"/>');
+const ICONS={
+ urology:'<path d="M9 4C5 4 3 8 3 11.5S5 19 8 19c2 0 2.5-1.5 2.5-3.5V12c0-1 .5-1.5 1.5-1.5"/><path d="M15 4c4 0 6 4 6 7.5S19 19 16 19c-2 0-2.5-1.5-2.5-3.5V12c0-1-.5-1.5-1.5-1.5M12 10.5V21"/>',
+ cancer:'<path d="M12 13c-2-2.5-4-5-4-7.5a4 4 0 0 1 8 0C16 8 14 10.5 12 13zM12 13l-5 8M12 13l5 8"/>',
+ surgery:'<path d="M4 20l9-9M13 11l6-6a2 2 0 0 1 2 2l-6 6-2-2zM4 20l3-1"/>',
+ kidney:'<path d="M14 4c-5 0-8 4-8 8.5S9 20 12 20c2 0 3-1.5 2.5-3.5-.4-1.7-2.5-2-2.5-4.5 0-2 2.5-2.5 2.5-4.5S15 4 14 4zM16 10c2 0 3 1.5 3 3v7"/>',
+ dental:'<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4 2 7 .4 2.5 1 6.5 2.5 6.5 2 0 2-6 4.5-6s2.5 6 4.5 6c1.5 0 2.1-4 2.5-6.5.5-3 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+ ent:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0c0 1.5-2 2-2 3.5"/>',
+ heart:'<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6C3.2 14 12 20 12 20s8.8-6 8.8-11.4z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
+ ortho:'<path d="M9 3h6l-1 5h-4zM10 16h4l1 5H9zM8 8.5c-2 1.5-2 5.5 0 7M16 8.5c2 1.5 2 5.5 0 7M10 8h4v8h-4z"/>',
+ diet:'<path d="M12 21c-5-2-8-6-8-11 3 0 6 2 8 5 2-3 5-5 8-5 0 5-3 9-8 11zM12 21V11M12 11c-1-3-1-6 0-8 1 2 1 5 0 8"/>',
+ female:'<circle cx="10" cy="9" r="5"/><path d="M13.5 12.5L20 19M17 16l-3 3M20 16l-3 3"/>',
+ lungs:'<path d="M12 4v8M12 10l-3 2M12 10l3 2M8 7c-3 1-5 6-5 10 0 2 1 3 3 3s3-1 3-3V10M16 7c3 1 5 6 5 10 0 2-1 3-3 3s-3-1-3-3V10"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ baby:'<circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-7 6-7s6 3 6 7M10.5 8h.01M13.5 8h.01"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ skin:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+ lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>',
+ scan:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M12 8v8"/>',
+ ambulance:'<path d="M3 17V7h11v10M14 10h4l3 3v4h-7M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M8.5 9v4M6.5 11h4"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+ doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .5 3.5 2.5 3.5 6"/>',
+ pay:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const ic=k=>I(ICONS[k]||ICONS.heart);
+
+const CENTRES=[
+ ['urology','Advanced Urology Centre','urology','Kidney stones, prostate care and minimally invasive urological surgery with laser lithotripsy.'],
+ ['cancer','Cancer Centre','cancer','Medical, radiation and surgical oncology with a multidisciplinary tumour board for every patient.'],
+ ['surgery','General Surgery Centre','surgery','Laparoscopic and robotic-assisted surgery with enhanced recovery pathways.'],
+ ['kidney','Children Kidney & Dialysis Centre','kidney','Paediatric nephrology, dialysis and transplant follow-up in a child-friendly unit.'],
+ ['dental','Dental & Maxillofacial Care','dental','Restorative dentistry, implants, orthodontics and facial trauma surgery.'],
+ ['ent','ENT & Head Neck Surgery Centre','ent','Hearing, sinus, voice and head and neck surgery, including cochlear implant assessment.'],
+ ['executive','Executive Health & Well Being Centre','heart','Same-day health checks with cardiac screening, labs and a doctor review.'],
+ ['ortho','Orthopedics & Trauma Centre','ortho','Joint replacement, sports injuries, spine care and 24-hour trauma cover.'],
+ ['dietary','Dietary and Patient Nutrition Centre','diet','Clinical nutrition plans for diabetes, kidney disease, pregnancy and recovery.'],
+ ['female','Female Surgery Centre','female','Gynaecological surgery and women\'s health led by specialist women surgeons.']
+];
+const DEPTS=[
+ ['Cardiology','heart','Heart checks, ECG, echo, angiography and cardiac rehabilitation.'],
+ ['Neurology','brain','Stroke care, epilepsy, headache and nerve conduction studies.'],
+ ['Pediatrics & Neonatology','baby','Newborn intensive care and children\'s medicine.'],
+ ['Obstetrics & Gynecology','female','Antenatal care, delivery suites and gynaecology clinics.'],
+ ['Pulmonology','lungs','Asthma, COPD, sleep studies and bronchoscopy.'],
+ ['Ophthalmology','eye','Cataract, retina and glaucoma services.'],
+ ['Dermatology','skin','Skin, hair and nail conditions, plus laser treatments.'],
+ ['Orthopedics','ortho','Bones, joints, spine and sports medicine.'],
+ ['Urology','urology','Kidney, bladder and prostate care.'],
+ ['Oncology','cancer','Chemotherapy, radiotherapy and cancer surgery.'],
+ ['Laboratory Medicine','lab','Accredited pathology lab, open 24 hours.'],
+ ['Radiology & Imaging','scan','MRI, CT, ultrasound, mammography and X-ray.'],
+ ['Emergency Medicine','ambulance','24/7 emergency department and ambulance service.'],
+ ['Laparoscopic Surgery','surgery','Keyhole surgery for gallbladder, hernia and more.'],
+ ['Nephrology','kidney','Kidney disease management and dialysis.'],
+ ['Dental','dental','General and specialist dental care.']
+];
+// avatar params: skin, hair style, hair colour, accent, glasses, beard
+const DOCS=[
+ ['amara-okafor','Dr. Amara Okafor','Pediatrics & Neonatology','Consultant Neonatologist',16,['English','French'],'Sun–Thu',{s:'#8d5a3b',h:'bun',hc:'#1d1410',sh:'#0b8a3a',g:0}],
+ ['leila-haddad','Dr. Leila Haddad','Obstetrics & Gynecology','Senior Consultant',19,['English','Arabic'],'Sat–Wed',{s:'#d9a77f',h:'hijab',hc:'#c0263a',sh:'#f2e6e6',g:1}],
+ ['daniel-reyes','Dr. Daniel Reyes','Laparoscopic Surgery','Consultant Surgeon',14,['English','Spanish'],'Sun–Thu',{s:'#c68e64',h:'bald',hc:'#3b2a20',sh:'#5b7fa6',g:1,b:1}],
+ ['priya-raman','Dr. Priya Raman','Obstetrics & Gynecology','Associate Consultant',11,['English','Tamil'],'Mon–Fri',{s:'#b07750',h:'long',hc:'#1b1210',sh:'#e8b93c',g:1}],
+ ['kenji-watanabe','Dr. Kenji Watanabe','Cardiology','Interventional Cardiologist',21,['English','Japanese'],'Sun–Wed',{s:'#e8c29e',h:'short',hc:'#151515',sh:'#3f6b4f',g:0}],
+ ['sofia-lindqvist','Dr. Sofia Lindqvist','Neurology','Consultant Neurologist',13,['English','Swedish'],'Mon–Thu',{s:'#f1cdb0',h:'long',hc:'#c99a4f',sh:'#6c8fb3',g:0}],
+ ['yusuf-karim','Dr. Yusuf Karim','Orthopedics','Joint Replacement Surgeon',18,['English','Bengali'],'Sat–Wed',{s:'#a86e47',h:'short',hc:'#1a1412',sh:'#2c4a6b',g:0,b:1}],
+ ['mei-chen','Dr. Mei Chen','Oncology','Medical Oncologist',15,['English','Mandarin'],'Sun–Thu',{s:'#efcfae',h:'bob',hc:'#121212',sh:'#9c6fb0',g:1}],
+ ['tomas-alvarez','Dr. Tomás Alvarez','Urology','Consultant Urologist',12,['English','Spanish'],'Mon–Fri',{s:'#d6a27a',h:'short',hc:'#4a3326',sh:'#0b8a3a',g:1}],
+ ['hannah-brooks','Dr. Hannah Brooks','Dermatology','Consultant Dermatologist',9,['English'],'Tue–Sat',{s:'#f3d2b8',h:'bun',hc:'#7a4b2a',sh:'#d66a7c',g:0}],
+ ['rahul-menon','Dr. Rahul Menon','Pulmonology','Consultant Pulmonologist',17,['English','Malayalam','Hindi'],'Sun–Thu',{s:'#b9805a',h:'short',hc:'#151010',sh:'#5d6f7a',g:1,b:1}],
+ ['elena-petrova','Dr. Elena Petrova','Ophthalmology','Retina Specialist',20,['English','Russian'],'Mon–Thu',{s:'#f0cfb4',h:'bob',hc:'#5a3a22',sh:'#3f8a8a',g:1}]
+].map(([id,name,dept,title,exp,langs,days,av])=>({id,name,dept,title,exp,langs,days,av}));
+const STORIES=[
+ ['Successful heart bypass surgery','Mr. A. (sample)','#bfe3f2',{s:'#c08a62',h:'short',hc:'#2b211b',sh:'#dfe6ea',g:0,b:1,gown:1},'From the first consultation to discharge, the cardiac team explained every step. I was walking the corridor on day three.'],
+ ['Smooth, safe delivery','Mrs. R. (sample)','#f3dccb',{s:'#b98058',h:'hijab',hc:'#e48a5a',sh:'#f0e4d8',g:0,gown:1},'The midwives and doctors made me feel calm and cared for. Our daughter and I went home healthy after two days.'],
+ ['Gallstone removal surgery','Mr. K. (sample)','#e6ece9',{s:'#9d6a47',h:'short',hc:'#151010',sh:'#4b4f57',g:1,b:1},'Keyhole surgery in the morning, home the next day. The follow-up call from the nurse was a lovely touch.']
+];
+const PARTNERS=[['Northbridge Health','globe'],['Lakeside Medical','heart'],['Meridian Institute','brain'],['Harbor Children\'s','baby']];
+
+/* illustrations */
+function avatar(a,bg){
+ const s=a.s,hc=a.hc,coat=a.gown?a.sh:'#ffffff';
+ let back='',front='';
+ if(a.h==='long')back=`<path d="M96 70c-34 0-46 26-44 60l-6 92h108l-6-92c2-34-10-60-44-60z" fill="${hc}"/>`;
+ if(a.h==='hijab')back=`<path d="M100 58c-36 0-50 28-50 62 0 30-12 60-22 96h144c-10-36-22-66-22-96 0-34-14-62-50-62z" fill="${hc}"/>`;
+ if(a.h==='bun')front=`<circle cx="100" cy="66" r="16" fill="${hc}"/><path d="M68 108c0-26 14-38 32-38s32 12 32 38c-6-12-18-20-32-20s-26 8-32 20z" fill="${hc}"/>`;
+ if(a.h==='short')front=`<path d="M67 108c-2-28 12-42 33-42s36 12 33 42c-4-14-10-20-14-22-10 4-30 6-42 2-6 4-9 12-10 20z" fill="${hc}"/>`;
+ if(a.h==='bob')front=`<path d="M64 128c-4-38 10-60 36-60s40 22 36 60l-10 2c2-22-4-34-12-40-8 6-26 10-40 8-4 8-6 18-4 30z" fill="${hc}"/>`;
+ if(a.h==='long')front=`<path d="M66 112c0-28 14-42 34-42s34 14 34 42c-8-14-20-22-34-22-10 6-24 12-34 22z" fill="${hc}"/>`;
+ if(a.h==='bald')front=`<path d="M70 104c2-22 14-34 30-34s28 12 30 34c-4-8-6-10-8-10-8-6-36-6-44 0-2 0-4 2-8 10z" fill="${hc}" opacity=".55"/>`;
+ const hij=a.h==='hijab'?`<path d="M70 120c0-30 12-48 30-48s30 18 30 48c0 26-12 44-30 44s-30-18-30-44z" fill="none"/><path d="M62 118c2-34 16-52 38-52s36 18 38 52c-6-22-20-34-38-34s-32 12-38 34z" fill="${hc}"/>`:'';
+ const beard=a.b?`<path d="M74 126c2 22 12 36 26 36s24-14 26-36c-4 10-12 14-26 14s-22-4-26-14z" fill="${hc==='#2b211b'?'#6d625a':hc}" opacity=".9"/>`:'';
+ const gl=a.g?`<g fill="none" stroke="#2a2a2a" stroke-width="2.4"><rect x="76" y="110" width="20" height="14" rx="5"/><rect x="104" y="110" width="20" height="14" rx="5"/><path d="M96 116h8"/></g>`:'';
+ const lap=a.gown?`<path d="M80 176l20 22 20-22" fill="none" stroke="#b9c6cc" stroke-width="2"/>`:`<path d="M84 172l16 40 16-40-6-4-10 14-10-14z" fill="${a.sh}"/><path d="M78 176l22 64M122 176l-22 64" stroke="#dfe6e2" stroke-width="3"/><path d="M128 196c10 10 10 24 0 30" fill="none" stroke="#2f3b35" stroke-width="3"/><circle cx="126" cy="230" r="5" fill="#2f3b35"/><rect x="134" y="206" width="20" height="8" rx="2" fill="#098633" opacity=".8"/>`;
+ return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="240" fill="${bg}"/>${back}<path d="M30 240c2-40 20-64 70-70 50 6 68 30 70 70z" fill="${coat}"/><path d="M30 240c2-40 20-64 70-70 50 6 68 30 70 70" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><rect x="88" y="146" width="24" height="30" rx="8" fill="${s}"/>${lap}<ellipse cx="100" cy="118" rx="30" ry="36" fill="${s}"/><ellipse cx="70" cy="120" rx="5" ry="8" fill="${s}"/><ellipse cx="130" cy="120" rx="5" ry="8" fill="${s}"/>${hij}${front}${beard}<circle cx="88" cy="117" r="2.6" fill="#1b1b1b"/><circle cx="112" cy="117" r="2.6" fill="#1b1b1b"/><path d="M93 138q7 5 14 0" fill="none" stroke="#7a3b2f" stroke-width="2.4" stroke-linecap="round"/><path d="M100 120l-3 10h5" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>${gl}</svg>`;
+}
+const building=()=>`<svg viewBox="0 0 640 520" role="img" aria-label="Illustration of the hospital campus"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ee"/><stop offset=".75" stop-color="#d7eefb"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#0d5fa8"/><stop offset=".45" stop-color="#5fb7f0"/><stop offset=".6" stop-color="#2b86d0"/><stop offset="1" stop-color="#0b4d8c"/></linearGradient><pattern id="win" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#e9eef1"/><rect x="4" y="5" width="18" height="11" rx="1.5" fill="#3d8fd0"/></pattern><pattern id="win2" width="18" height="24" patternUnits="userSpaceOnUse"><rect width="18" height="24" fill="#f1f4f6"/><rect x="6" y="4" width="6" height="15" fill="#4f6c84"/></pattern><radialGradient id="tr"><stop offset="0" stop-color="#6cc46a"/><stop offset="1" stop-color="#2e8b3e"/></radialGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="640" height="520" rx="32" fill="url(#sky)"/><g fill="#fff" opacity=".85"><ellipse cx="520" cy="90" rx="70" ry="22"/><ellipse cx="470" cy="104" rx="50" ry="18"/><ellipse cx="130" cy="70" rx="60" ry="16"/><ellipse cx="600" cy="170" rx="50" ry="16"/></g><rect x="40" y="290" width="200" height="200" fill="#e3e9ec"/><rect x="40" y="300" width="200" height="190" fill="url(#win)"/><rect x="40" y="286" width="204" height="10" fill="#cfd8dc"/><rect x="200" y="110" width="110" height="380" fill="url(#win2)"/><rect x="196" y="100" width="118" height="14" fill="#cfd8dc"/><rect x="224" y="150" width="62" height="62" rx="12" fill="#fff"/><rect x="224" y="150" width="62" height="62" rx="12" fill="none" stroke="#dfe6e2"/><path d="M249 162h12v13h13v12h-13v13h-12v-13h-13v-12h13z" fill="#098633"/><path d="M310 120c0-30 20-48 50-48s50 18 50 48v370H310z" fill="url(#gl)"/><g stroke="#cde6fb" stroke-opacity=".55" stroke-width="2">${Array.from({length:17},(_,i)=>`<path d="M310 ${140+i*20}h100"/>`).join('')}</g><path d="M326 96c10-14 22-20 34-20" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="410" y="200" width="190" height="290" fill="#eef2f4"/><rect x="410" y="214" width="190" height="276" fill="url(#win)"/><rect x="406" y="192" width="198" height="12" fill="#cfd8dc"/><rect x="0" y="470" width="640" height="50" fill="#cfe5d3"/><g fill="url(#tr)">${[[30,450,46],[90,470,40],[160,462,44],[250,476,38],[330,468,42],[420,476,40],[500,458,48],[580,470,44],[630,440,40],[470,214,16],[540,212,14],[590,210,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><rect width="640" height="520" rx="32" fill="url(#fade)"/></svg>`;
+const ward=()=>`<svg viewBox="0 0 450 790" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9a74"/><stop offset="1" stop-color="#2f6e48"/></linearGradient></defs><rect width="450" height="790" fill="#eef3f0"/><path d="M0 0h450v200L330 260H120L0 200z" fill="#dfe8e3"/><rect x="230" y="120" width="140" height="22" rx="4" fill="#fff" opacity=".9"/><rect x="130" y="250" width="90" height="10" rx="3" fill="#fff"/><path d="M0 540L120 470h210l120 70v250H0z" fill="url(#fl)"/><path d="M120 260h210v210H120z" fill="#f6f8f7"/><rect x="0" y="300" width="120" height="30" rx="4" fill="#e0e7e4"/><circle cx="20" cy="315" r="4" fill="#8aa"/><circle cx="40" cy="315" r="4" fill="#8aa"/><rect x="250" y="320" width="44" height="34" rx="4" fill="#5a6a72"/><rect x="254" y="324" width="36" height="26" fill="#9fd6c0"/><path d="M262 340l6-6 5 8 6-10 7 8" stroke="#0b8a3a" stroke-width="2" fill="none"/><rect x="300" y="380" width="60" height="100" rx="6" fill="#dfe6ea"/><rect x="304" y="370" width="52" height="16" rx="4" fill="#e07a3a"/><g><rect x="40" y="450" width="250" height="40" rx="12" fill="#fff"/><rect x="40" y="436" width="250" height="20" rx="8" fill="#f2c08a"/><rect x="50" y="410" width="80" height="34" rx="14" fill="#fff" stroke="#d8e0dc"/><path d="M40 490v60M290 490v60M60 550h220" stroke="#b8c4c0" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="560" r="10" fill="#4a5a55"/><circle cx="280" cy="560" r="10" fill="#4a5a55"/><rect x="30" y="400" width="10" height="100" rx="4" fill="#cfd8d4"/></g><path d="M160 380v-150M150 230h20" stroke="#9aa8a4" stroke-width="4"/><ellipse cx="164" cy="246" rx="10" ry="16" fill="#d9eef7" stroke="#9aa8a4"/></svg>`;
+const bedScene=()=>`<svg viewBox="0 0 450 476" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="450" height="476" fill="#eaf0e2"/><rect x="0" y="0" width="450" height="190" fill="#f3efd9"/><rect x="300" y="40" width="110" height="80" rx="10" fill="#fff" opacity=".7"/><path d="M0 330c60-40 160-50 260-40s150 30 190 50v136H0z" fill="#bcd3ec"/><rect x="40" y="210" width="230" height="120" rx="50" fill="#c9daf2"/><g transform="translate(140 120) scale(.95)"><ellipse cx="100" cy="118" rx="30" ry="36" fill="#a8714b"/><path d="M62 128c-4-40 10-62 38-62s42 22 38 62c-8-26-22-38-38-38s-30 12-38 38z" fill="#1d1410"/><path d="M60 130c-6 30-10 60-20 80h30c4-30 2-60-10-80z" fill="#1d1410"/><circle cx="88" cy="118" r="2.6" fill="#1b1b1b"/><circle cx="112" cy="118" r="2.6" fill="#1b1b1b"/><path d="M88 136q12 10 24 0" fill="#fff" stroke="#7a3b2f" stroke-width="2"/><path d="M30 260c4-50 24-80 70-86 46 6 66 36 70 86z" fill="#e7e3f3"/></g><path d="M0 380c80-30 220-30 450 10v86H0z" fill="#4f9f86"/><path d="M380 300c-30 20-60 30-90 30" stroke="#fff" stroke-width="26" stroke-linecap="round"/><rect x="390" y="150" width="60" height="150" rx="12" fill="#fff"/></svg>`;
+const storyBg=(c,a)=>`<svg class="bgx" viewBox="0 0 384 553" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="384" height="553" fill="${c}"/><rect x="0" y="380" width="384" height="173" fill="#000" opacity=".05"/><g transform="translate(22 80) scale(1.7)">${avatar(a,'transparent').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;
+const qr=()=>{let r='',n=0;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);n=(n*1103515245+12345+x*7+y*13)>>>0;if(!f&&(n>>16)%2)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ const fp=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" rx="2" fill="#098633"/><rect x="${x+1}" y="${y+1}" width="5" height="5" rx="1.5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="1" fill="#098633"/>`;
+ return `<svg viewBox="0 0 21 21" aria-label="App download code"><g fill="#033812">${r}</g>${fp(0,0)}${fp(14,0)}${fp(0,14)}</svg>`};
+const phone=()=>`<div class="phone"><div class="scr"><div class="top">Verdant Care</div><div class="grid">${[['users','Me & Family'],['doc','My Doctor'],['doc','Records'],['cal','Appointments'],['lab','Reports'],['pay','Payments']].map(([k,t])=>`<div>${ic(k)}${t}</div>`).join('')}</div><div class="care">Careline 555-0100</div></div></div>`;
+
+/* views */
+const sh=(eb,h,p='')=>`<div class="sh"><span class="eb">${eb}</span><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const centreCard=(c,i)=>`<a href="#centre-${c[0]}" class="cc${i===1?' hl':''}"><span class="ic">${ic(c[2])}</span><i class="ar">${ARR}</i><span>${c[1]}</span></a>`;
+const docCard=d=>`<a href="#doctor-${d.id}" class="dc"><div class="ph">${avatar(d.av,'var(--card)')}</div><div class="inf"><div><h4>${d.name}</h4><p>${d.dept}</p></div><i class="ar">${ARR}</i></div></a>`;
+const storyCard=(s,i)=>`<button class="st" data-story="${i}" aria-label="Read story: ${s[0]}">${storyBg(s[2],s[3])}<span class="play"></span><div class="cap"><h4>${s[0]}</h4><p>${s[1]}</p></div></button>`;
+const SLIDES=[
+ ['World-Class Expertise.','Patient-Centered Care.','Advanced tertiary care backed by experienced specialists, modern facilities, and patient-focused services.',building()],
+ ['400+ Beds.','Calm, Modern Wards.','Private rooms, intensive care and day-care suites designed around rest, safety and family visits.',`<div style="width:100%;height:440px;border-radius:32px;overflow:hidden">${ward()}</div>`],
+ ['Book in a Minute.','Care in Your Pocket.','Choose a specialist, pick a time that suits you and keep every report in one place.',`<div class="ai" style="width:100%;min-height:440px;border-radius:32px">${phone()}</div>`]
+];
+const appBlock=()=>`<section class="s"><div class="wrap ag"><div class="ai">${phone()}<div class="float" style="left:8%;top:18%">${ic('cal')}<div><b>Appointment confirmed</b><br>Tomorrow, 10:30</div></div><div class="float" style="right:8%;bottom:16%">${ic('doc')}<div><b>Lab report ready</b><br>Tap to view</div></div></div>
+<div class="ac"><h2>Download the Verdant Care App for Easy Care</h2><ul><li>Instant online OPD appointment booking</li><li>Access prescriptions and diagnostic reports</li><li>Manage your whole family's medical history</li></ul>
+<div class="dl"><div class="qr">${qr()}</div><div class="badges"><a class="bdg" href="#book"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.2-.8A4.8 4.8 0 0 0 4 9.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4s1.7-.8 3.1-.8 1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.2-3.9zM14.1 5.2A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1 3.6 3.6 0 0 0 3-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="bdg" href="#book"><svg viewBox="0 0 24 24"><path d="M4 3l10 9-10 9z" fill="#34a853"/><path d="M4 3l13 7.5-3 1.5z" fill="#fbbc04"/><path d="M4 21l13-7.5-3-1.5z" fill="#ea4335"/><path d="M17 10.5l3 1.5-3 1.5-3-1.5z" fill="#4285f4"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div></div></div></div></section>`;
+const ACCR=[
+ [`<svg viewBox="0 0 120 56"><circle cx="20" cy="28" r="15" fill="none" stroke="#5b2a86" stroke-width="3"/><path d="M13 28l5 5 9-10" fill="none" stroke="#5b2a86" stroke-width="3" stroke-linecap="round"/><text x="42" y="25" font-size="15" font-weight="700" fill="#5b2a86">NPSC</text><text x="42" y="38" font-size="6.6" fill="#5b2a86">National Patient</text><text x="42" y="46" font-size="6.6" fill="#5b2a86">Safety Council</text></svg>`,'National Patient Safety Council (placeholder)'],
+ [`<svg viewBox="0 0 120 56"><text x="8" y="26" font-size="17" font-weight="700" fill="#0d3b66">CEB</text><text x="8" y="37" font-size="6.4" fill="#0d3b66">Clinical Excellence Board</text><g fill="#f4a300">${[0,1,2,3,4].map(i=>`<circle cx="${60+i*9}" cy="${46-Math.abs(i-2)*2}" r="2.2"/>`).join('')}</g></svg>`,'Clinical Excellence Board (placeholder)'],
+ [`<svg viewBox="0 0 120 56"><text x="6" y="34" font-size="22" font-weight="600" fill="#1f4e9a" letter-spacing="-1">ahqc</text><path d="M58 16v26" stroke="#1f4e9a"/><text x="63" y="25" font-size="6.6" fill="#1f4e9a">allied health</text><text x="63" y="33" font-size="6.6" fill="#1f4e9a">quality</text><text x="63" y="41" font-size="6.6" fill="#1f4e9a">commission</text></svg>`,'Allied Health Quality Commission (placeholder)'],
+ [`<svg viewBox="0 0 120 56"><rect x="8" y="8" width="30" height="34" rx="3" fill="#4b2a7b"/><path d="M23 14c-6 4-6 14 0 22 6-8 6-18 0-22z" fill="none" stroke="#fff" stroke-width="1.6"/><text x="44" y="17" font-size="6.6" fill="#333">The</text><text x="44" y="25" font-size="6.6" fill="#333">Medical Imaging</text><text x="44" y="33" font-size="6.6" fill="#333">Society</text><text x="8" y="52" font-size="6.6" fill="#333">Accredited Department</text></svg>`,'Medical Imaging Society (placeholder)'],
+ [`<svg viewBox="0 0 120 56"><path d="M14 22a8 8 0 1 0 8 8" fill="none" stroke="#c62828" stroke-width="2.4"/><path d="M14 26a4 4 0 1 0 4 4" fill="none" stroke="#c62828" stroke-width="2"/><text x="28" y="35" font-size="17" font-weight="700" fill="#222">GHN</text><text x="68" y="24" font-size="6" fill="#222">Green</text><text x="68" y="31" font-size="6" fill="#222">Hospitals</text><text x="68" y="38" font-size="6" fill="#222">Network</text></svg>`,'Green Hospitals Network (placeholder)']
+];
+const V={};
+V.home=()=>`<section class="hero2"><div class="hwrap"><div class="htext"><h1>World-Class Expertise &amp; Patient-Centered Care</h1><p class="sub">Get expert-led consultations, clear diagnosis, and actionable next steps, all in one place.</p><a href="#book" class="btn btn-g btn-hero">Book Your Appointment</a></div><div class="himg" role="img" aria-label="The Verdant Care Hospital main entrance on a sunny day"></div></div>
+<div class="accr"><p>Accreditations</p><div class="acc-row">${ACCR.map(a=>`<div class="acc" title="${a[1]}">${a[0]}</div>`).join('')}</div><p class="note">Accreditation badges are placeholders. Replace them with the bodies that accredit your hospital.</p></div></section>
+<section class="s" style="padding-top:56px"><div class="wrap">${sh('Why choose Verdant Care','Trusted Expertise, Advanced Care,<br>Better Patient Outcomes')}
+<div class="bento"><div class="bc b1">${bedScene()}</div><div class="bc bl b2"><h3>98%<br>Patient Satisfaction</h3><p>Verdant Care delivers clinical excellence paired with outstanding personal care.</p></div><div class="bc b3">${ward()}<div class="ov"><h3>400+<br>Bed Campus</h3><p>Spanning over 600,000 square feet with modern, bridge-connected facilities.</p></div></div><div class="bc bl b4"><h3>300+<br>Global Doctors</h3><p>Specialists trained across the USA, UK, Singapore, Australia, and top medical centers.</p></div><div class="bc b5">${avatar(DOCS[1].av,'transparent')}</div></div></div></section>
+<section class="s"><div class="wrap">${sh('Centres of excellence','Explore Our Specialized Centres of<br>Healthcare Excellence')}<div class="cg">${CENTRES.map(centreCard).join('')}</div><div class="cb"><a href="#centres" class="btn btn-g">All Centres of Excellence ${RA}</a></div></div></section>
+${appBlock()}
+<section class="s"><div class="wrap">${sh('Medical experts','Meet Our World-Class Medical Specialists<br>and Consultants')}<div class="dg">${DOCS.slice(0,4).map(docCard).join('')}</div><div class="cb"><a href="#doctors" class="btn btn-g">See All Doctors ${RA}</a></div></div></section>
+<section class="s"><div class="wrap">${sh('Success stories','Trusted Healthcare Experience<br>Shared by Our Patients')}<div class="sg">${STORIES.map(storyCard).join('')}</div><p class="note">Sample stories shown for layout; replace with your patients' consented stories.</p><div class="cb"><a href="#stories" class="btn btn-g">See All Success Stories ${RA}</a></div></div></section>
+<section class="s" id="partners"><div class="wrap">${sh('Affiliated partners','World-Class Medical Partnerships and<br>Strategic Global Alliances')}<div class="pr">${PARTNERS.map(p=>`<div class="pl">${ic(p[1])}${p[0]}</div>`).join('')}</div></div></section>`;
+const page=(crumb,h,p,body)=>`<div class="ph"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / ${crumb}</div><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div><section class="s" style="padding-top:40px"><div class="wrap">${body}</div></section>`;
+V.centres=()=>page('Centres of Excellence','Centres of Excellence','Ten specialist centres, each with its own team, clinics and pathways.',`<div class="cg">${CENTRES.map(centreCard).join('')}</div>`);
+V.centre=id=>{const c=CENTRES.find(x=>x[0]===id);if(!c)return V.notfound();const docs=DOCS.filter(d=>c[1].toLowerCase().includes(d.dept.split(' ')[0].toLowerCase().slice(0,5)));
+ return page(`<a href="#centres">Centres</a> / ${c[1]}`,c[1],c[3],`<div class="two"><div><div class="panel"><h3>What we offer</h3><ul class="list">${['Specialist outpatient clinics six days a week','Same-day diagnostics and imaging','Dedicated nursing team and patient coordinator','Clear cost estimates before treatment'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div><div class="panel"><h3>Specialists</h3>${docs.length?`<div class="dg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${docs.map(docCard).join('')}</div>`:`<p>Our coordinators will match you with the right consultant. <a href="#doctors" style="color:var(--green)">Browse all doctors</a>.</p>`}</div></div><div class="panel"><h3>Book with this centre</h3><p style="margin-bottom:18px">Pick a time online, or call the careline on 555-0100.</p><a href="#book" class="btn btn-g" data-pre-dept="${esc(docs[0]?.dept||'')}">Book Appointment ${RA}</a></div></div>`)};
+V.departments=()=>page('Departments','Departments','Every department, with its consultants and booking in one place.',`<div class="deps">${DEPTS.map(d=>`<div class="dep" id="dep-${d[0].replace(/\W+/g,'-').toLowerCase()}"><span style="font-size:32px;color:var(--green)">${ic(d[1])}</span><h4>${d[0]}</h4><p>${d[2]}</p><a href="#doctors" data-filter="${esc(d[0])}">View doctors →</a></div>`).join('')}</div>`);
+let docFilter='All',docQuery='';
+V.doctors=()=>{const depts=['All',...new Set(DOCS.map(d=>d.dept))];return page('Find a doctor','Find a Doctor','Search by name or specialty, then book directly.',`<div class="tools"><label class="fld">Search<input id="dq" type="search" placeholder="Name or specialty" value="${esc(docQuery)}"></label><label class="fld">Specialty<select id="df">${depts.map(d=>`<option${d===docFilter?' selected':''}>${esc(d)}</option>`).join('')}</select></label></div><div class="dg" id="dlist"></div>`)};
+const drawDocs=()=>{const l=$('#dlist');if(!l)return;const q=docQuery.toLowerCase();const r=DOCS.filter(d=>(docFilter==='All'||d.dept===docFilter)&&(d.name+d.dept+d.title).toLowerCase().includes(q));l.innerHTML=r.length?r.map(docCard).join(''):`<div class="empty">No doctors match. <button class="btn btn-o" id="clr" style="margin-left:10px">Clear search</button></div>`};
+V.doctor=id=>{const d=DOCS.find(x=>x.id===id);if(!d)return V.notfound();return page(`<a href="#doctors">Doctors</a> / ${d.name}`,d.name,`${d.title}, ${d.dept}`,`<div class="dprof"><div class="ph2">${avatar(d.av,'var(--card)')}</div><div><div class="tags"><span>${d.exp} years experience</span><span>${d.langs.join(', ')}</span><span>Clinics ${d.days}</span></div><div class="panel"><h3>About</h3><p>${d.name.split(' ').slice(-1)} leads ${d.dept.toLowerCase()} clinics at Verdant Care, with a focus on clear explanations and shared decisions. Sample profile text: replace with the doctor's own biography.</p></div><div class="panel"><h3>Clinic hours</h3><table class="tbl"><tr><th>Days</th><th>Time</th></tr><tr><td>${d.days}</td><td>9:00 – 13:00</td></tr><tr><td>Evening clinic (Tue)</td><td>17:00 – 20:00</td></tr></table></div><div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a href="#book" class="btn btn-g" data-pre-doc="${d.id}">Book with ${d.name.split(' ').slice(0,2).join(' ')} ${RA}</a><a href="#doctors" class="btn btn-o">All doctors</a></div></div></div>`)};
+V.book=()=>page('Book appointment','Book an Appointment','Choose a specialty, doctor and time. We confirm by phone within two working hours.',`<div class="two"><div class="panel" id="bookPanel"></div><div><div class="panel"><h3>Need help now?</h3><p>For chest pain, breathing difficulty, heavy bleeding or loss of consciousness, call the emergency line <b>555-0100</b> or your local emergency number. Do not book online.</p></div><div class="panel" id="myAppts"></div></div></div>`);
+V.appointments=V.book;
+V.visitors=()=>page('Visitors','Visitors &amp; Patients','Visiting hours, what to bring and how to find us.',`<div class="two"><div class="panel"><h3>Visiting hours</h3><table class="tbl"><tr><th>Area</th><th>Hours</th></tr><tr><td>General wards</td><td>10:00 – 13:00, 16:00 – 20:00</td></tr><tr><td>Intensive care</td><td>11:00 – 12:00, 18:00 – 19:00</td></tr><tr><td>Maternity</td><td>10:00 – 20:00 (partners anytime)</td></tr><tr><td>Children's ward</td><td>Parents anytime</td></tr></table></div><div class="panel"><h3>Guidelines</h3><ul class="list">${['Two visitors per patient at a time','Clean your hands on the way in and out','Children under 12 visit with an adult','Please keep phones on silent in clinical areas','Flowers are not allowed in intensive care'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div></div><div class="panel" style="margin-top:20px"><h3>Before your appointment</h3><ul class="list">${['Bring photo ID and any previous reports','Arrive 15 minutes early for registration','Bring a list of your current medicines','Check in at the main reception on the ground floor'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div>`);
+V.stories=()=>page('Patient stories','Patient Stories','Experiences shared by people we have cared for.',`<div class="sg">${STORIES.map(storyCard).join('')}</div><p class="note">Sample stories shown for layout; replace with your patients' consented stories.</p>`);
+V.about=sub=>page('About','About Verdant Care','A tertiary-care hospital with 400+ beds, 300+ specialists and a 24-hour emergency department.',`<div class="two"><div class="panel"><h3>Our story</h3><p>Verdant Care opened with one promise: hospital care that is as kind as it is expert. Today our campus brings ten centres of excellence, an accredited laboratory and full imaging under one roof.</p></div><div class="panel"><h3>At a glance</h3><table class="tbl"><tr><td>Beds</td><td>400+</td></tr><tr><td>Specialists</td><td>300+</td></tr><tr><td>Consultation rooms</td><td>150</td></tr><tr><td>Staff</td><td>3000+</td></tr></table></div></div><div class="panel" id="about-careers" style="margin-top:20px"><h3>Careers</h3><p>We are always looking for nurses, allied health professionals and doctors who share our values. Send your CV through the <a href="#contact" style="color:var(--green)">contact form</a>.</p></div><div style="margin-top:56px">${sh('Partners','Medical partnerships and alliances')}<div class="pr">${PARTNERS.map(p=>`<div class="pl">${ic(p[1])}${p[0]}</div>`).join('')}</div><p class="note">Partner names are placeholders.</p></div>`);
+V.contact=()=>page('Contact','Contact &amp; Locations','We usually reply within one working day.',`<div class="two"><div class="panel"><h3>Send a message</h3><form id="cform" class="form" novalidate><label class="fld">Full name<input name="name" autocomplete="name" required><span class="err"></span></label><label class="fld">Email<input name="email" type="email" autocomplete="email" required><span class="err"></span></label><label class="fld full">Subject<select name="subject"><option>General enquiry</option><option>Appointments</option><option>Billing</option><option>Careers</option><option>Feedback</option></select></label><label class="fld full">Message<textarea name="msg" required></textarea><span class="err"></span></label><div class="full"><button class="btn btn-g" type="submit">Send message ${RA}</button></div></form><div id="cdone"></div></div><div><div class="panel"><h3>Main campus</h3><ul class="list"><li>${ic('globe')}100 Greenway Avenue, Riverside</li><li>${ic('clock')}Outpatients: Sat–Thu, 8:00 – 21:00</li><li>${ic('ambulance')}Emergency: 24/7, 555-0100</li><li>${ic('doc')}hello@verdantcare.example</li></ul></div><div class="panel" style="padding:0;overflow:hidden"><svg viewBox="0 0 400 220" role="img" aria-label="Map showing the campus location"><rect width="400" height="220" fill="#e6efe8"/><path d="M0 150L400 90M120 0l60 220M0 60h400M300 0v220" stroke="#fff" stroke-width="14"/><path d="M0 150L400 90" stroke="#f6d48a" stroke-width="8"/><rect x="200" y="60" width="70" height="50" rx="8" fill="#cde3d3"/><circle cx="235" cy="85" r="16" fill="#098633"/><path d="M231 77h8v4h4v8h-4v4h-8v-4h-4v-8h4z" fill="#fff"/></svg></div></div></div>`);
+V.emergency=()=>page('Emergency','Emergency &amp; Ambulance','Our emergency department is open 24 hours a day, 7 days a week.',`<div class="two"><div class="panel" style="background:var(--red-soft)"><h3 style="color:var(--red)">Call 555-0100</h3><p>Placeholder hotline for this demo site. In a real emergency, call your local emergency number straight away.</p><ul class="list" style="margin-top:16px">${['Chest pain or pressure','Difficulty breathing','Sudden weakness, face droop or slurred speech','Severe bleeding or injury','Loss of consciousness'].map(x=>`<li>${ic('heart')}${x}</li>`).join('')}</ul></div><div class="panel"><h3>What happens when you arrive</h3><ul class="list">${['A triage nurse sees you within minutes','The most urgent cases are treated first','A family member can stay with you','We contact your regular doctor if you are admitted'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div></div>`);
+V.notfound=()=>page('Not found','Page not found','That page does not exist.',`<div class="cb"><a href="#home" class="btn btn-g">Back to home</a></div>`);
+
+/* booking */
+const KEY='verdantcare-appointments';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let mem=load(),pre={};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const SLOTS=['09:00','09:30','10:00','10:30','11:00','11:30','12:00','17:00','17:30','18:00','18:30','19:00'];
+function bookForm(){
+ const p=$('#bookPanel');if(!p)return;const depts=[...new Set(DOCS.map(d=>d.dept))];
+ p.innerHTML=`<h3>Appointment details</h3><form id="bform" class="form" novalidate><label class="fld">Specialty<select name="dept" id="bdept"><option value="">Choose a specialty</option>${depts.map(d=>`<option${pre.dept===d?' selected':''}>${esc(d)}</option>`).join('')}</select><span class="err"></span></label><label class="fld">Doctor<select name="doc" id="bdoc"></select><span class="err"></span></label><label class="fld">Date<input type="date" name="date" id="bdate" min="${today()}" value="${today()}"><span class="err"></span></label><div class="fld full">Time<div class="slots" id="bslots"></div><span class="err" id="slotErr"></span></div><label class="fld">Patient name<input name="name" autocomplete="name"><span class="err"></span></label><label class="fld">Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err"></span></label><label class="fld full">Reason for visit (optional)<textarea name="notes" placeholder="Briefly describe your symptoms or the reason for your visit"></textarea></label><label class="check full"><input type="checkbox" name="consent"> I agree to be contacted about this appointment.</label><span class="err full" id="conErr"></span><div class="full"><button class="btn btn-g" type="submit">Request appointment ${RA}</button></div></form>`;
+ fillDocs();drawSlots();
+}
+let slot='';
+function fillDocs(){const dep=$('#bdept').value,s=$('#bdoc');const list=DOCS.filter(d=>!dep||d.dept===dep);s.innerHTML=`<option value="">Any available doctor</option>`+list.map(d=>`<option value="${d.id}"${pre.doc===d.id?' selected':''}>${esc(d.name)}</option>`).join('');}
+function drawSlots(){const date=$('#bdate').value,doc=$('#bdoc').value;let h=0;for(const c of date+doc)h=(h*31+c.charCodeAt(0))>>>0;
+ const now=new Date(),isToday=date===today();
+ $('#bslots').innerHTML=SLOTS.map((t,i)=>{const [H,M]=t.split(':').map(Number);const past=isToday&&(H*60+M)<=now.getHours()*60+now.getMinutes();const taken=((h>>(i*2))&7)===0;const dis=past||taken;return `<button type="button" class="slot${slot===t&&!dis?' on':''}" data-t="${t}"${dis?' disabled':''}>${t}</button>`}).join('');
+ if(!$$('.slot.on').length)slot='';}
+function drawAppts(){const p=$('#myAppts');if(!p)return;p.innerHTML=`<h3>My appointments</h3>`+(mem.length?mem.map((a,i)=>`<div class="appt"><div><b>${esc(a.date)} at ${esc(a.time)}</b><br>${esc(a.docName)} · ${esc(a.dept)}<br><span style="color:var(--muted)">Ref ${esc(a.ref)} · ${esc(a.name)}</span></div><button data-cancel="${i}">Cancel</button></div>`).join(''):`<p style="color:var(--muted)">No requests yet. Requests you make here are kept on this device.</p>`);}
+function submitBook(f){
+ const v=Object.fromEntries(new FormData(f));let ok=true;$$('.err',f).forEach(e=>e.textContent='');
+ const bad=(n,m)=>{const el=f.elements[n];(el.closest('.fld')?.querySelector('.err')||$('#conErr')).textContent=m;ok=false};
+ if(!v.dept)bad('dept','Please choose a specialty.');
+ if(!v.date||v.date<today())bad('date','Please choose today or a later date.');
+ if(!slot){$('#slotErr').textContent='Please choose a time.';ok=false}
+ if(!v.name||v.name.trim().length<2)bad('name','Please enter the patient\'s name.');
+ if(!/^[+\d][\d\s-]{6,}$/.test((v.phone||'').trim()))bad('phone','Please enter a valid mobile number.');
+ if(!v.consent){$('#conErr').textContent='Please agree so we can contact you.';ok=false}
+ if(!ok){f.querySelector('.err:not(:empty)')?.closest('.fld,.full')?.scrollIntoView({block:'center'});return}
+ const d=DOCS.find(x=>x.id===v.doc)||DOCS.find(x=>x.dept===v.dept);
+ const a={ref:'VC-'+Math.random().toString(36).slice(2,7).toUpperCase(),dept:v.dept,doc:d.id,docName:v.doc?d.name:`${d.name} (first available)`,date:v.date,time:slot,name:v.name.trim(),phone:v.phone.trim(),created:new Date().toISOString()};
+ mem.unshift(a);save(mem);slot='';pre={};
+ $('#bookPanel').innerHTML=`<div class="ok"><div class="big">${CHK}</div><h3>Request received</h3><p>Reference <b>${a.ref}</b><br>${esc(a.docName)}<br>${esc(a.date)} at ${esc(a.time)}</p><p class="note">This demo keeps requests on your device. Connect the form to your booking system to receive them.</p><div class="cb" style="margin-top:20px;gap:12px;flex-wrap:wrap"><button class="btn btn-g" id="again">Book another</button><a href="#home" class="btn btn-o">Back to home</a></div></div>`;
+ drawAppts();$('#bookPanel').scrollIntoView({block:'start'});
+}
+
+/* modal */
+const mod=$('#mod');
+const openMod=h=>{$('#mbox').innerHTML=`<button class="x" aria-label="Close">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`+h;mod.classList.add('on');$('#mbox .x').focus()};
+const closeMod=()=>mod.classList.remove('on');
+
+/* router */
+let timer=null;
+function route(){
+ const h=(location.hash||'#home').slice(1);const [base,...rest]=h.split('-');const arg=rest.join('-');
+ clearInterval(timer);document.body.classList.remove('navopen');$('#burger').setAttribute('aria-expanded','false');$$('nav.main>div').forEach(d=>d.classList.remove('open'));
+ let html;
+ if(h==='home'||h==='partners'||!h)html=V.home();
+ else if(base==='centre'&&arg)html=V.centre(arg);
+ else if(base==='doctor'&&arg)html=V.doctor(arg);
+ else if(base==='about')html=V.about(arg);
+ else html=(V[h]||V.notfound)();
+ $('#app').innerHTML=html;
+ $$('nav.main .nl[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));
+ document.title=h==='home'?'Verdant Care Hospital':`${($('#app h1')?.textContent||'Page')} · Verdant Care Hospital`;
+ if(h==='partners'||h==='about-partners'||h==='about-careers'){const t=$(h==='about-careers'?'#about-careers':'.pr');requestAnimationFrame(()=>t?.scrollIntoView())}else window.scrollTo(0,0);
+ if(h==='home'||h==='partners')initSlider();
+ if(h==='doctors')drawDocs();
+ if(h==='book'||h==='appointments'){bookForm();drawAppts();if(h==='appointments')requestAnimationFrame(()=>$('#myAppts').scrollIntoView({block:'center'}))}
+}
+function initSlider(){
+ const s=$('#slides');if(!s)return;const n=SLIDES.length;let cur=0;
+ const go=i=>{cur=(i+n)%n;s.scrollTo({left:cur*s.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ $('#prev').onclick=()=>{go(cur-1);restart()};$('#next').onclick=()=>{go(cur+1);restart()};
+ s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);if(i!==cur)cur=i;$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+ s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);restart()}if(e.key==='ArrowLeft'){go(cur-1);restart()}});
+ const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),6500)};
+ s.addEventListener('pointerenter',()=>clearInterval(timer));s.addEventListener('pointerleave',restart);restart();
+}
+
+/* events */
+$('#ddDept').innerHTML=DEPTS.slice(0,8).map(d=>`<a href="#doctors" data-filter="${esc(d[0])}">${d[0]}</a>`).join('')+`<a href="#departments" style="color:var(--green);font-weight:600">All departments →</a>`;
+$('#burger').onclick=()=>{const o=document.body.classList.toggle('navopen');$('#burger').setAttribute('aria-expanded',o)};
+$$('[data-dd]').forEach(b=>b.onclick=e=>{const p=b.parentElement,o=!p.classList.contains('open');$$('nav.main>div').forEach(d=>d.classList.remove('open'));p.classList.toggle('open',o)});
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const f=t.closest('[data-filter]');if(f){docFilter=DOCS.some(d=>d.dept===f.dataset.filter)?f.dataset.filter:'All';docQuery='';if(location.hash==='#doctors'){e.preventDefault();route()}}
+ const pd=t.closest('[data-pre-doc]');if(pd){const d=DOCS.find(x=>x.id===pd.dataset.preDoc);pre={doc:d.id,dept:d.dept}}
+ const pp=t.closest('[data-pre-dept]');if(pp)pre={dept:pp.dataset.preDept};
+ const st=t.closest('[data-story]');if(st){const s=STORIES[st.dataset.story];openMod(`<span class="eb">Patient story</span><h3 style="font-size:24px;color:var(--head);margin-top:8px">${s[0]}</h3><blockquote>“${s[4]}”</blockquote><p style="color:var(--muted)">${s[1]}</p><p class="note" style="text-align:left">Sample story. Add your video or a consented patient quote here.</p><div style="margin-top:20px"><a href="#book" class="btn btn-g">Book Appointment ${RA}</a></div>`)}
+ if(t.closest('#mbox .x')||t===mod||t.closest('#mbox a'))closeMod();
+ if(t.closest('#clr')){docFilter='All';docQuery='';route()}
+ const sl=t.closest('.slot');if(sl&&!sl.disabled){slot=sl.dataset.t;$$('.slot').forEach(x=>x.classList.toggle('on',x===sl));$('#slotErr').textContent=''}
+ const c=t.closest('[data-cancel]');if(c){mem.splice(+c.dataset.cancel,1);save(mem);drawAppts()}
+ if(t.closest('#again'))bookForm();
+ if(!t.closest('nav.main'))$$('nav.main>div').forEach(d=>d.classList.remove('open'));
+});
+document.addEventListener('input',e=>{if(e.target.id==='dq'){docQuery=e.target.value;drawDocs()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='df'){docFilter=e.target.value;drawDocs()}if(id==='bdept'){pre={};fillDocs();drawSlots()}if(id==='bdoc'||id==='bdate')drawSlots()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='bform')submitBook(f);
+ if(f.id==='cform'){const v=Object.fromEntries(new FormData(f));let ok=true;$$('.err',f).forEach(x=>x.textContent='');const bad=(n,m)=>{f.elements[n].closest('.fld').querySelector('.err').textContent=m;ok=false};
+  if(!v.name.trim())bad('name','Please enter your name.');if(!/^\S+@\S+\.\S+$/.test(v.email))bad('email','Please enter a valid email.');if(v.msg.trim().length<10)bad('msg','Please write a little more (10+ characters).');
+  if(ok){f.style.display='none';$('#cdone').innerHTML=`<div class="ok"><div class="big">${CHK}</div><h3>Thanks, ${esc(v.name.trim().split(' ')[0])}</h3><p>Your message is ready. This demo site has no inbox connected yet, so nothing was sent; connect the form to your email service before going live.</p><div class="cb" style="margin-top:18px"><button class="btn btn-o" id="cagain">Write another</button></div></div>`}}
+});
+document.addEventListener('click',e=>{if(e.target.closest('#cagain')){$('#cdone').innerHTML='';const f=$('#cform');f.reset();f.style.display=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMod();document.body.classList.remove('navopen');$$('nav.main>div').forEach(d=>d.classList.remove('open'))}});
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{const s=$('#slides');if(s){const i=$$('#dots i').findIndex(d=>d.classList.contains('on'));s.scrollTo({left:Math.max(0,i)*s.clientWidth})}});
+$('#yr').textContent=new Date().getFullYear();
+route();
+}
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
