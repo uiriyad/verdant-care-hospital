@@ -10,6 +10,9 @@
     'About the hospital': 'হাসপাতাল সম্পর্কে', 'Partners': 'অংশীদার', 'Locations & contact': 'ঠিকানা ও যোগাযোগ',
     'Contact us': 'যোগাযোগ', 'Emergency': 'জরুরি', 'Open menu': 'মেনু খুলুন', 'Home': 'হোম', 'All departments →': 'সব বিভাগ →',
     'Verdant Care Hospital home': 'ভার্ড্যান্ট কেয়ার হাসপাতাল হোম', 'Verdant Care Hospital': 'ভার্ড্যান্ট কেয়ার হাসপাতাল',
+    'Specialist Treatment &': 'রিভারসাইডে বিশেষজ্ঞ', 'Diagnosis in Riverside': 'চিকিৎসা ও রোগনির্ণয়',
+    'Get expert-led consultations, clear diagnosis, and actionable next steps – all in one place.': 'বিশেষজ্ঞের পরামর্শ, সুস্পষ্ট রোগনির্ণয় আর পরবর্তী করণীয় – সবকিছু এক জায়গায়।',
+    'Book My Appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন', 'Emergency 555-0100': 'জরুরি ৫৫৫-০১০০', 'All centres →': 'সব সেন্টার →',
     // hero
     'World-Class Expertise & Patient-Centered Care': 'বিশ্বমানের দক্ষতা ও রোগীকেন্দ্রিক সেবা',
     'Get expert-led consultations, clear diagnosis, and actionable next steps, all in one place.': 'বিশেষজ্ঞ পরামর্শ, সুস্পষ্ট রোগনির্ণয় আর পরবর্তী করণীয়, সবকিছু এক জায়গায়।',
