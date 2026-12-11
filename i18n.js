@@ -3,6 +3,9 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Why patients choose us': 'রোগীরা কেন আমাদের বেছে নেন', 'Find the right specialist centre': 'আপনার প্রয়োজনের বিশেষায়িত সেন্টার খুঁজুন',
+    'Meet our specialist doctors': 'আমাদের বিশেষজ্ঞ ডাক্তারদের সাথে পরিচিত হন', 'What our patients say': 'রোগীরা যা বলেন', 'Our partners': 'আমাদের অংশীদার',
+    'Tests and services we offer': 'আমাদের পরীক্ষা ও সেবাসমূহ', 'Get the Verdant Care app': 'ভার্ড্যান্ট কেয়ার অ্যাপ ডাউনলোড করুন',
     'Modern Lab': 'আধুনিক ল্যাব', '& Imaging': 'ও ইমেজিং', 'Automated lab, digital X-ray, ultrasound, CT and MRI under one roof.': 'এক ছাদের নিচে স্বয়ংক্রিয় ল্যাব, ডিজিটাল এক্স-রে, আল্ট্রাসাউন্ড, সিটি ও এমআরআই।',
     'Specialist Doctors': 'বিশেষজ্ঞ ডাক্তার', 'Experienced consultants see patients in our daily evening chambers.': 'অভিজ্ঞ কনসালট্যান্টরা প্রতিদিন সন্ধ্যায় আমাদের চেম্বারে রোগী দেখেন।',
     'About Verdant Care': 'ভার্ড্যান্ট কেয়ার সম্পর্কে', 'Trusted diagnostics, delivered with care': 'যত্নের সাথে নির্ভরযোগ্য রোগনির্ণয়',
