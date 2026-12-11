@@ -3,7 +3,7 @@
    (relative to the viewer's clock) and saved in this browser (localStorage), so a demo always looks live.
    A real install replaces this file with an API. */
 (function(){
-const KEY='vc_admin_v3';
+const KEY='vc_admin_v4';
 const now=Date.now(),H=3600e3,M=60e3,D=24*H;
 let seed=20261211;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -26,14 +26,14 @@ const STAFF=[
 ];
 
 const DOCTORS=[
- {id:'tanvir-ahmed',name:'Dr. Tanvir Ahmed',dept:'Medicine',deg:'MBBS, FCPS (Medicine)',fee:800,days:'Sat–Thu',time:'5:00 PM – 9:00 PM',room:'Chamber 204',limit:30,photo:'../assets/doctors/tanvir-ahmed.jpg',status:'on',late:0},
- {id:'kamrul-hasan',name:'Dr. Kamrul Hasan',dept:'Cardiology',deg:'MBBS, MD (Cardiology)',fee:1000,days:'Sun–Thu',time:'6:00 PM – 10:00 PM',room:'Chamber 301',limit:25,photo:'../assets/doctors/kamrul-hasan.jpg',status:'late',late:40},
- {id:'nusrat-jahan',name:'Dr. Nusrat Jahan',dept:'Gynecology & Obstetrics',deg:'MBBS, FCPS (Gynae & Obs)',fee:1000,days:'Sat–Wed',time:'4:00 PM – 8:00 PM',room:'Chamber 206',limit:25,photo:'',status:'on',late:0},
- {id:'sadia-islam',name:'Dr. Sadia Islam',dept:'Pediatrics',deg:'MBBS, DCH, FCPS (Paed)',fee:800,days:'Sat–Thu',time:'10:00 AM – 1:00 PM',room:'Chamber 105',limit:30,photo:'../assets/doctors/sadia-islam.jpg',status:'on',late:0},
- {id:'farhana-rahman',name:'Dr. Farhana Rahman',dept:'Radiology & Imaging',deg:'MBBS, MD (Radiology)',fee:0,days:'Sat–Thu',time:'9:00 AM – 5:00 PM',room:'Imaging 2',limit:0,photo:'',status:'on',late:0,signs:'Imaging'},
- {id:'mahmud-hasan',name:'Dr. Mahmud Hasan',dept:'Pathology',deg:'MBBS, M.Phil (Pathology)',fee:0,days:'Sat–Thu',time:'9:00 AM – 6:00 PM',room:'Lab',limit:0,photo:'',status:'on',late:0,signs:'Lab'},
- {id:'rezaul-karim',name:'Dr. Rezaul Karim',dept:'Orthopedics',deg:'MBBS, MS (Ortho)',fee:1000,days:'Sun, Tue, Thu',time:'7:00 PM – 10:00 PM',room:'Chamber 302',limit:20,photo:'',status:'leave',late:0,leaveNote:'Out of town until Sunday'},
- {id:'shirin-akter',name:'Dr. Shirin Akter',dept:'Dermatology',deg:'MBBS, DDV',fee:800,days:'Sat, Mon, Wed',time:'5:00 PM – 8:00 PM',room:'Chamber 207',limit:20,photo:'',status:'on',late:0}
+ {id:'tanvir-ahmed',name:'Dr. Tanvir Ahmed',dept:'Medicine',deg:'MBBS, FCPS (Medicine)',fee:800,days:'Sat–Thu',time:'5:00 PM – 9:00 PM',room:'Chamber 204',limit:30,photo:'../assets/doctors/tanvir-ahmed.jpg',status:'on',late:0,web:true,builtin:true,bn:'ডা. তানভীর আহমেদ',title:'Consultant, Internal Medicine'},
+ {id:'kamrul-hasan',name:'Dr. Kamrul Hasan',dept:'Cardiology',deg:'MBBS, MD (Cardiology)',fee:1000,days:'Sun–Thu',time:'6:00 PM – 10:00 PM',room:'Chamber 301',limit:25,photo:'../assets/doctors/kamrul-hasan.jpg',status:'late',late:40,web:true,builtin:true,bn:'ডা. কামরুল হাসান',title:'Consultant, Cardiology'},
+ {id:'nusrat-jahan',name:'Dr. Nusrat Jahan',dept:'Gynecology & Obstetrics',deg:'MBBS, FCPS (Gynae & Obs)',fee:1000,days:'Sat–Wed',time:'4:00 PM – 8:00 PM',room:'Chamber 206',limit:25,photo:'',status:'on',late:0,web:true,builtin:true,bn:'ডা. নুসরাত জাহান',title:'Consultant, Gynecology & Obstetrics'},
+ {id:'sadia-islam',name:'Dr. Sadia Islam',dept:'Pediatrics',deg:'MBBS, DCH, FCPS (Paed)',fee:800,days:'Sat–Thu',time:'10:00 AM – 1:00 PM',room:'Chamber 105',limit:30,photo:'../assets/doctors/sadia-islam.jpg',status:'on',late:0,web:true,builtin:true,bn:'ডা. সাদিয়া ইসলাম',title:'Consultant, Pediatrics'},
+ {id:'farhana-rahman',name:'Dr. Farhana Rahman',dept:'Radiology & Imaging',deg:'MBBS, MD (Radiology)',fee:0,days:'Sat–Thu',time:'9:00 AM – 5:00 PM',room:'Imaging 2',limit:0,photo:'',status:'on',late:0,signs:'Imaging',web:false,bn:'ডা. ফারহানা রহমান',title:'Consultant Radiologist & Sonologist'},
+ {id:'mahmud-hasan',name:'Dr. Mahmud Hasan',dept:'Pathology',deg:'MBBS, M.Phil (Pathology)',fee:0,days:'Sat–Thu',time:'9:00 AM – 6:00 PM',room:'Lab',limit:0,photo:'',status:'on',late:0,signs:'Lab',web:false,bn:'ডা. মাহমুদ হাসান',title:'Consultant Pathologist'},
+ {id:'rezaul-karim',name:'Dr. Rezaul Karim',dept:'Orthopedics',deg:'MBBS, MS (Ortho)',fee:1000,days:'Sun, Tue, Thu',time:'7:00 PM – 10:00 PM',room:'Chamber 302',limit:20,photo:'',status:'leave',late:0,leaveNote:'Out of town until Sunday',web:false,bn:'ডা. রেজাউল করিম',title:'Consultant, Orthopedics & Trauma'},
+ {id:'shirin-akter',name:'Dr. Shirin Akter',dept:'Dermatology',deg:'MBBS, DDV',fee:800,days:'Sat, Mon, Wed',time:'5:00 PM – 8:00 PM',room:'Chamber 207',limit:20,photo:'',status:'on',late:0,web:false,bn:'ডা. শিরিন আক্তার',title:'Consultant, Dermatology & Venereology'}
 ];
 
 /* code, name, category, price (BDT), sample, fasting, report time (hours), department */
@@ -222,20 +222,35 @@ const ROLES={
 };
 const DISC_LIMIT={'Owner':100,'Manager':25,'Front desk':10,'Lab':0,'Doctor':0,'Accounts':10};
 
-function fresh(){return{v:3,day:new Date().toDateString(),branch:0,user:null,STAFF,DOCTORS,TESTS,PACKAGES,REFS,PAT,INV:INV.concat(DUES_OLD),SAMPLES,SER,HOME,INVEN,MACH,BREAKS,TICKETS,COMPLY,WASTE,HIST,SMS,ACT,SITE,TEMPL,AUTO,CASH:{counted:{},closed:{}},PAID:{}}}
+function fresh(){return{v:4,WEB:JSON.parse(JSON.stringify(window.VC_WEB_DEFAULTS||{})),day:new Date().toDateString(),branch:0,user:null,STAFF,DOCTORS,TESTS,PACKAGES,REFS,PAT,INV:INV.concat(DUES_OLD),SAMPLES,SER,HOME,INVEN,MACH,BREAKS,TICKETS,COMPLY,WASTE,HIST,SMS,ACT,SITE,TEMPL,AUTO,CASH:{counted:{},closed:{}},PAID:{}}}
 
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||S.v!==3||S.day!==new Date().toDateString()){const u=S&&S.user;S=fresh();if(u)S.user=u}
+if(!S||S.v!==4||S.day!==new Date().toDateString()){const old=S&&S.v===4?S:null,u=S&&S.user;S=fresh();if(u)S.user=u;
+ /* a new day refreshes the demo numbers but keeps everything the centre set up: website, prices, doctors, templates */
+ if(old){['WEB','SITE','TESTS','PACKAGES','TEMPL','AUTO','REFS','STAFF','branch','WEBAT','HELPOFF','BIG'].forEach(k=>{if(old[k]!=null)S[k]=old[k]});S.DOCTORS=old.DOCTORS.map(d=>Object.assign({},d,{status:d.status==='late'?'on':d.status,late:0}));S.DOCTORS.forEach(d=>{if(!S.SER[d.id])S.SER[d.id]=[]})}}
+if(!S.WEB)S.WEB=JSON.parse(JSON.stringify(window.VC_WEB_DEFAULTS||{}));
 window.S=S;window.STAGES=STAGES;window.BRANCHES=BRANCHES;window.ROLES=ROLES;window.DISC_LIMIT=DISC_LIMIT;
-window.save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};syncSite()};
-window.resetDemo=()=>{const u=S.user;localStorage.removeItem(KEY);S=fresh();S.user=u;window.S=S;save()};
+/* save(): keeps this browser's copy. When anything the website shows has changed, it stamps the time
+   (S.WEBAT) and fires "vc-site-change" so cloud.js can publish it. save(true) saves without publishing. */
+let lastSig=null;
+const siteSig=o=>JSON.stringify(Object.assign({},o,{at:0}));
+window.save=(quiet)=>{let out=buildSite();const sig=siteSig(out);const changed=lastSig!==null&&sig!==lastSig;lastSig=sig;
+ if(changed&&!quiet){S.WEBAT=Date.now();out.at=S.WEBAT}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem('vc_site',JSON.stringify(out))}catch(e){}
+ window.__siteOut=out;
+ if(changed&&!quiet)dispatchEvent(new Event('vc-site-change'))};
+window.resetDemo=(all)=>{const u=S.user,keep=all?null:{WEB:S.WEB,SITE:S.SITE,DOCTORS:S.DOCTORS,TESTS:S.TESTS,PACKAGES:S.PACKAGES,WEBAT:S.WEBAT};localStorage.removeItem(KEY);S=fresh();S.user=u;if(keep){Object.assign(S,keep);S.DOCTORS.forEach(d=>{if(!S.SER[d.id])S.SER[d.id]=[]})}window.S=S;save()};
 
 /* What the public website reads (same browser): notice bar, rate list, packages, doctor status, hotline */
-function syncSite(){const s=window.S;const out={at:Date.now(),notice:s.SITE.notice,hotline:s.SITE.hotline,hours:s.SITE.hours,showRates:s.SITE.showRates,
+function buildSite(){const s=window.S;const out={at:s.WEBAT||0,notice:s.SITE.notice,hotline:s.SITE.hotline,hours:s.SITE.hours,showRates:s.SITE.showRates,
  rates:s.SITE.showRates?s.TESTS.filter(t=>t.web).map(t=>({code:t.code,name:t.name,cat:t.cat,price:t.price,disc:t.disc,fast:t.fast,tat:t.tat,sample:t.sample})):[],
  packages:s.SITE.showPackages?s.PACKAGES.filter(p=>p.web&&p.ends>Date.now()).map(p=>({name:p.name,price:p.price,tests:p.tests.map(c=>(s.TESTS.find(t=>t.code===c)||{}).name),ends:p.ends,was:p.tests.reduce((a,c)=>a+((s.TESTS.find(t=>t.code===c)||{}).price||0),0)})):[],
+ web:s.WEB,
+ webDocs:s.DOCTORS.map(d=>({id:d.id,builtin:!!d.builtin,web:!!d.web,name:d.name,bn:d.bn||'',dept:d.dept,deg:d.deg||'',title:d.title||'',fee:d.fee,days:d.days,time:d.time,room:d.room,photo:(d.photo||'').replace(/^\.\.\//,''),about:d.about||'',aboutBn:d.aboutBn||'',exp:d.exp||''})),
  doctors:Object.fromEntries(s.DOCTORS.map(d=>{const q=(s.SER[d.id]||[]);const now=q.find(x=>x.st==='now');return[d.id,{status:d.status,late:d.late,note:d.leaveNote||'',serving:now?now.n:0,booked:q.length,limit:d.limit}]}))};
- try{localStorage.setItem('vc_site',JSON.stringify(out))}catch(e){}}
-syncSite();
+ return out}
+{const o=buildSite();lastSig=siteSig(o);window.__siteOut=o;try{localStorage.setItem('vc_site',JSON.stringify(o))}catch(e){}}
+window.buildSite=buildSite;
 })();

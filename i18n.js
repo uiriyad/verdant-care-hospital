@@ -364,7 +364,7 @@
   const num = s => s.replace(/\d/g, d => DIG[d]);
   Object.assign(BN, window.BN_EXTRA || {});
   const lower = {}; for (const k in BN) lower[k.toLowerCase()] = BN[k];
-  const look = s => BN[s] ?? lower[s.toLowerCase()];
+  const look = s => BN[s] ?? lower[s.toLowerCase()] ?? (window.BN_LIVE && window.BN_LIVE[s]);
   const shortName = s => { for (const k in BN) if (k.startsWith('Dr. ') && k.split(' ').slice(0, 2).join(' ') === s) return BN[k].split(' ').slice(0, 2).join(' '); return null; };
   const bnN = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const RULES = [

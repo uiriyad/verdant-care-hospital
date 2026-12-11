@@ -1,0 +1,8 @@
+{
+  "name": "verdant-care-hospital",
+  "private": true,
+  "description": "Static website and admin panel. The api/ folder holds two small Vercel Functions that save website settings in Vercel Blob.",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

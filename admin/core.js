@@ -106,7 +106,7 @@ document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]')
 document.addEventListener('mousemove',e=>{const tip=$('#tip');if(!tip.classList.contains('on'))return;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY-tip.offsetHeight-12)+'px'});
 
 /* ===== Toasts, SMS, activity log ===== */
-function toast(title,msg='',kind=''){const el=document.createElement('div');el.className='toast '+kind;el.innerHTML=`<span class="ti">${ic(kind==='sms'?'msg':'check','sm')}</span><div><b>${esc(title)}</b>${msg?`<p class="${kind==='sms'?'bn':''}">${esc(msg)}</p>`:''}</div>`;$('#toasts').append(el);setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity=0;setTimeout(()=>el.remove(),300)},kind==='sms'?5200:3400)}
+function toast(title,msg='',kind=''){const el=document.createElement('div');el.className='toast '+kind;el.innerHTML=`<span class="ti">${ic(kind==='sms'?'msg':'check','sm')}</span><div><b>${esc(title)}</b>${msg?`<p class="${kind==='sms'?'bn':''}">${esc(msg)}</p>`:''}</div>`;$('#toasts').append(el);while($('#toasts').children.length>3)$('#toasts').firstElementChild.remove();setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity=0;setTimeout(()=>el.remove(),300)},kind==='sms'?5200:3400)}
 function fill(t,v){return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m)}
 function sms(to,kind,vars,quiet){const text=fill(S.TEMPL[kind]||kind,vars);S.SMS.unshift({t:Date.now(),to,kind,text,ok:true});if(!quiet)toast('SMS sent to '+to,text,'sms');return text}
 function log(a){S.ACT.unshift({t:Date.now(),u:me().id,a});S.ACT=S.ACT.slice(0,60)}
@@ -119,13 +119,17 @@ function closeModal(){$('#ov')?.remove()}
 const A={closeModal,
  nav(){document.body.classList.toggle('navopen')},
  go(x){location.hash='#/'+x},
- reset(){resetDemo();toast('Demo data reset','Fresh data for today');render()},
+ reset(){resetDemo();closeModal();toast('Demo numbers reset','Your website and prices are kept');render()},
+ resetAll(){resetDemo(true);closeModal();toast('Everything reset','Original website, prices and doctors');render()},
  logout(){S.user=null;save();boot()},
  cmd(){openCmd()},
  menu(){modal('Account',`<div class="row" style="margin-bottom:var(--s5)">${av(usr(me().id).name,usr(me().id).c,'','lg')}<div><b style="font-size:16px">${esc(usr(me().id).name)}</b><div class="mut">${esc(me().role)} · ${esc(BRANCHES[S.branch])}</div></div></div>
   <div class="fld"><span>Switch role (to show what each person sees)</span><select class="sel" id="swr">${Object.keys(ROLES).map(r=>`<option ${r===me().role?'selected':''}>${r}</option>`).join('')}</select></div>
+  <div class="fld mt5"><span>Text size</span><div class="seg"><button class="${S.BIG?'':'on'}" data-a="textSize" data-x="normal">Normal</button><button class="${S.BIG?'on':''}" data-a="textSize" data-x="big" style="font-size:16px">Large</button></div></div>
   <div class="list mt5"><a class="li" href="../index.html" target="_blank">${ic('globe')}<div class="tx"><b>Open the public website</b><small>See notice, rate list and doctor status update live</small></div>${ic('arrow','sm')}</a>
-  <button class="li" data-a="reset" style="text-align:left">${ic('refresh')}<div class="tx"><b>Reset demo data</b><small>Start the demo again from a fresh day</small></div></button>
+  ${window.CLOUD&&CLOUD.state!=='local'?`<button class="li" data-a="${CLOUD.key?'cloudInfo':'cloudKey'}" style="text-align:left">${ic('globe')}<div class="tx" data-noi18n><b>${ADMIN_LANG==='bn'?'লাইভ ওয়েবসাইটে প্রকাশ':'Publish to the live website'}</b><small>${CLOUD.key?(ADMIN_LANG==='bn'?'এই ডিভাইস যুক্ত আছে':'This device is connected'):(ADMIN_LANG==='bn'?'পাসওয়ার্ড দিন, তাহলে সব রোগী পরিবর্তন দেখবেন':'Enter the password so every patient sees your changes')}</small></div></button>`:''}
+  <button class="li" data-a="reset" style="text-align:left">${ic('refresh')}<div class="tx"><b>Reset demo numbers</b><small>Fresh patients, bills and samples. Keeps your website and prices.</small></div></button>
+  <button class="li" data-a="resetAll" style="text-align:left">${ic('trash')}<div class="tx"><b>Reset everything</b><small>Back to the original website, prices and doctors</small></div></button>
   <button class="li" data-a="logout" style="text-align:left">${ic('logout')}<div class="tx"><b>Sign out</b><small>Back to the sign-in screen</small></div></button></div>`,`<button class="btn g" data-a="swrole">Apply</button>`)},
  swrole(){const r=$('#swr').value;S.user={role:r,id:roleUser(r)};save();closeModal();if(!can(cur()))location.hash='#/dash';render();toast('Now viewing as '+r,'The menu shows only what this role can use')},
  branch(x,el){S.branch=+el.value;save();toast('Branch: '+BRANCHES[S.branch],'Demo shows the same sample data for every branch')}
@@ -138,11 +142,11 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
 /* ===== Pages registry & nav ===== */
 const P={};
 const NAV=[
- ['Overview',[['dash','Dashboard','dash'],['analytics','Insights','chart']]],
- ['Front desk',[['serials','Doctor serials','queue'],['billing','Billing & POS','bill'],['patients','Patients','users'],['home','Home collection','truck']]],
- ['Lab & imaging',[['samples','Sample tracking','flask'],['reports','Report sign-off','sign'],['inventory','Stock & reagents','box'],['machines','Machines & QC','cpu']]],
- ['Money & pricing',[['rates','Rate list & packages','tag'],['cash','Day close & cash','cash'],['referrals','Referrals','share']]],
- ['People & website',[['doctors','Doctors & chambers','steth'],['website','Website control','globe'],['sms','SMS & reminders','msg'],['feedback','Feedback','star'],['staff','Staff & roles','user'],['compliance','Licences','shield']]]
+ ['Home',[['dash','Today','dash'],['analytics','Income & trends','chart']]],
+ ['Front desk',[['serials','Doctor serials','queue'],['billing','Make a bill','bill'],['patients','Patients','users'],['home','Home collection','truck']]],
+ ['Lab',[['samples','Track samples','flask'],['reports','Sign reports','sign'],['inventory','Stock','box'],['machines','Machines','cpu']]],
+ ['Money',[['rates','Prices & packages','tag'],['cash','Close the day','cash'],['referrals','Referrals','share']]],
+ ['Website & people',[['website','My website','globe'],['doctors','Doctors','steth'],['sms','SMS','msg'],['feedback','Complaints','star'],['staff','Staff','user'],['compliance','Licences','shield']]]
 ];
 function counts(){const n=Date.now();return{
  serials:Object.values(S.SER).flat().filter(s=>s.st==='wait').length,
@@ -170,13 +174,15 @@ function shell(){
   <button class="ib burger" data-a="nav" aria-label="Menu">${ic('menu')}</button>
   <button class="search" data-a="cmd" aria-label="Search">${ic('search','sm')}<span>Search patient, phone, invoice, test…</span><span class="kbd">Ctrl K</span></button>
   <div class="sp"></div>
-  <span class="live"><i></i><span>Live · ${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span></span>
+  ${window.cloudChip?cloudChip():''}
+  ${langSw()}
   <a class="ib" href="#/dash" aria-label="${alerts} alerts">${ic('bell')}${alerts?`<span class="bdg">${alerts}</span>`:''}</a>
   <button class="me" data-a="menu">${av(u.name,u.c)}<div><b>${esc(u.name)}</b><small>${esc(me().role)}</small></div></button>
  </header><main class="content" id="page"></main></div></div>`;
 }
 
 function render(){
+ applyTextSize();document.documentElement.lang=ADMIN_LANG;
  if(!S.user){$('#root').innerHTML=login();return}
  let k=cur();if(!P[k]||!can(k)){k='dash'}
  const sy=scrollY;$('#root').innerHTML=shell();
@@ -185,7 +191,35 @@ function render(){
  if(render.keep)scrollTo(0,sy);render.keep=false;
 }
 const rerender=()=>{render.keep=true;render()};
-function head(eyebrow,title,sub,acts='',solves=''){return `<div class="ph"><div class="t"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}${solves?`<span class="solves">${ic('bolt','sm')}<span><b>Solves:</b> ${solves}</span></span>`:''}</div><div class="acts">${acts}</div></div>`}
+function head(eyebrow,title,sub,acts='',solves=''){const k=cur(),hp=HELP[k],hid=(S.HELPOFF||[]).includes(k);
+ return `<div class="ph"><div class="t"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}${solves?`<span class="solves">${ic('bolt','sm')}<span><b>Solves:</b> ${solves}</span></span>`:''}</div><div class="acts">${hp&&hid?`<button class="btn o" data-a="helpT">${ic('info','sm')}How to use</button>`:''}${acts}</div></div>${hp&&!hid?`<div class="help"><h4>${ic('info','sm')}How to use this page<button class="btn gh sm x" data-a="helpT">${ic('x','sm')}Hide</button></h4><ol>${hp.map(x=>`<li><span>${x}</span></li>`).join('')}</ol></div>`:''}`}
+const HELP={
+ dash:['Cards at the top need action first. Tap one to fix it.','The big buttons take you straight to everyday jobs.','Numbers update by themselves. Nothing to refresh.'],
+ serials:['Pick the doctor at the top.','Press “Call next” when the doctor is ready for the next patient.','If the doctor is late, press “Doctor late”. Every waiting patient gets an SMS.'],
+ billing:['Type the patient’s phone number. Old patients fill in by themselves.','Tap tests to add them. Prices come from the price list.','Choose how they paid and press “Create invoice”.'],
+ patients:['Search by phone number or name.','Open a patient to see every visit, report and bill.','Press “New invoice” to bill them again.'],
+ home:['New requests appear in the first column.','Open a card, choose a collector and press the green button.','Each step sends the patient an SMS.'],
+ samples:['Scan the barcode on the tube, or tap a card.','Press the green button to move it to the next step.','Red cards are late. Do those first.'],
+ reports:['Open a report from the list.','Check the numbers. Red rows are outside the normal range.','Press “Sign & send to patient”. The patient gets an SMS with a download link.'],
+ inventory:['Red rows are running out.','Press “Reorder” to place an order.','When goods arrive, press “Receive stock”.'],
+ machines:['Log the daily QC pass for each machine.','If a machine has a problem, press “Report problem”.','Watch the calibration dates in yellow and red.'],
+ rates:['Type a new price in the box. It saves by itself.','Use the switch to show or hide a test on the website.','Use “Schedule” for a price that starts on a later date.'],
+ cash:['At the end of a shift press “Count & close”.','Enter how many notes of each kind are in the drawer.','Any shortfall shows in red with the person’s name.'],
+ referrals:['Commission is worked out on every bill by itself.','Press “Statement” to see or print a month.','Press “Pay” when you hand over the money.'],
+ doctors:['Change today’s status from the list: available, late or on leave.','Press the pencil to edit days, time or fee.','Changes show on the website straight away.'],
+ website:['Choose a tab: notice, doctors, services, specialties, home page or design.','Make your change. It saves by itself.','Press “Open website” to see it live.'],
+ sms:['Turn each automatic message on or off with the switch.','Edit the Bangla text if you like. Words in {braces} fill in by themselves.','Sent messages are listed at the bottom.'],
+ feedback:['Open complaints are at the top.','Choose who will handle each one.','Press “Resolve” and write what was done. The patient gets an SMS.'],
+ staff:['Each person has their own sign-in.','The table shows what each role can do.','The activity log shows who did what and when.'],
+ compliance:['Red and yellow cards need renewing soon.','After renewing, press “Mark renewed”.','Log medical waste every day, ready for inspections.'],
+ analytics:['Choose 7 or 30 days at the top.','Point at any chart to see exact numbers.','Use this to plan staff, stock and offers.']
+};
+A.helpT=()=>{const k=cur();S.HELPOFF=S.HELPOFF||[];S.HELPOFF=S.HELPOFF.includes(k)?S.HELPOFF.filter(x=>x!==k):[...S.HELPOFF,k];save();rerender()};
+window.ADMIN_LANG=(()=>{try{return localStorage.getItem('vc-admin-lang')||'bn'}catch(e){return'bn'}})();
+const langSw=()=>`<div class="lang" role="group" aria-label="Language"><button class="${ADMIN_LANG==='en'?'on':''}" data-a="lang" data-x="en" lang="en">EN</button><button class="${ADMIN_LANG==='bn'?'on':''}" data-a="lang" data-x="bn" lang="bn">বাংলা</button></div>`;
+A.lang=l=>{window.ADMIN_LANG=l;try{localStorage.setItem('vc-admin-lang',l)}catch(e){}document.documentElement.lang=l;window.VCI18N&&VCI18N.set(l);S.user?rerender():($('#root').innerHTML=login())};
+const applyTextSize=()=>document.documentElement.classList.toggle('big',!!S.BIG);
+A.textSize=v=>{S.BIG=v==='big';save();applyTextSize();rerender()};
 addEventListener('hashchange',()=>{render.keep=false;render()});
 addEventListener('scroll',()=>$('#top')?.classList.toggle('scr',scrollY>4),{passive:true});
 
@@ -199,12 +233,16 @@ function login(){return `<div class="login"><div class="art"><div class="row">${
  <li><i>${ic('flask','sm')}</i>Every sample tracked to a signed report</li>
  <li><i>${ic('cash','sm')}</i>Cash, dues and commissions closed daily</li></ul></div>
  <small style="opacity:.6">Demo with sample data · fictional centre</small></div>
- <div class="frm"><div>${LOGO}<h1>Sign in</h1><p class="mut">Choose who you are for this demo. Each role sees only its own tools.</p>
+ <div class="frm"><div><div class="row" style="justify-content:space-between">${LOGO}${langSw()}</div><h1>Sign in</h1><p class="mut">Choose who you are for this demo. Each role sees only its own tools.</p>
  <div class="roles">${Object.keys(RDESC).map(r=>`<button class="role ${r===pickRole?'on':''}" data-a="pickrole" data-x="${r}"><span class="ic">${ic(RDESC[r][0])}</span><b>${r}</b><small>${RDESC[r][1]}</small></button>`).join('')}</div>
- <button class="btn p" style="width:100%;height:48px" data-a="signin">Continue as ${pickRole} ${ic('arrow','sm')}</button>
+ ${window.CLOUD&&CLOUD.state!=='local'?`<label class="fld mt5" data-noi18n><span>${ADMIN_LANG==='bn'?'ওয়েবসাইটের পাসওয়ার্ড (প্রকাশ করতে লাগবে)':'Website password (needed to publish)'}</span><input class="inp" id="lk" type="password" autocomplete="current-password" value="${esc(window.__lk||'')}" oninput="window.__lk=this.value" placeholder="${ADMIN_LANG==='bn'?'না দিলেও সব ঘুরে দেখতে পারবেন':'Leave empty to try it without publishing'}"></label>`:''}
+ <button class="btn p mt5" style="width:100%;height:48px" data-a="signin">Continue as ${pickRole} ${ic('arrow','sm')}</button>
  <p class="mut sm-t" style="margin-top:var(--s4);text-align:center">A real install uses phone number + OTP and per-user passwords.</p></div></div></div>`}
 A.pickrole=x=>{pickRole=x;$('#root').innerHTML=login()};
-A.signin=()=>{S.user={role:pickRole,id:roleUser(pickRole)};save();location.hash='#/dash';render()};
+A.signin=async()=>{const k=(window.__lk||'').trim();
+ if(k&&window.CLOUD&&!(CLOUD.key===k)){const b=$('[data-a="signin"]');if(b)b.disabled=true;const ok=await CLOUD.connect(k);if(b)b.disabled=false;
+  if(!ok){toast(ADMIN_LANG==='bn'?'পাসওয়ার্ড ভুল':'Wrong password',ADMIN_LANG==='bn'?'পাসওয়ার্ড দেখে আবার চেষ্টা করুন, বা খালি রেখে ঢুকুন।':'Check the password, or leave it empty to try without publishing.','warn');return}}
+ window.__lk='';S.user={role:pickRole,id:roleUser(pickRole)};save();location.hash='#/dash';render()};
 
 /* ===== Command palette ===== */
 function openCmd(){

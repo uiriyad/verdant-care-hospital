@@ -882,9 +882,11 @@ button,input,select,textarea{font:inherit}
  <div class="fbt"><a href="admin/index.html" style="float:right;opacity:.75">Staff login</a>Verdant Care Hospital © <span id="yr"></span>. All rights reserved. Fictional hospital; names, numbers and people are placeholders.</div>
 </div></footer>
 
-<script src="admin/data.js"></script>
+<script src="admin/web.js"></script>
+<script src="site-defaults.js"></script>
 <script src="doctors.js"></script>
 <script src="centres.js"></script>
+<script src="site-live.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1271,7 +1273,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#cagain')){$('#cdone'
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMod();document.body.classList.remove('navopen');$$('nav.main>div').forEach(d=>d.classList.remove('open'))}});
 
 /* ===== Live data from the admin panel: notice bar, hotline, test prices, doctor status ===== */
-const SITE=()=>{try{return JSON.parse(localStorage.getItem('vc_site'))||{}}catch(e){return{}}};
+const SITE=()=>window.VCSITE?VCSITE():{};
 const tkB=n=>'৳'+Math.round(n).toLocaleString('en-IN');
 function drawNotice(){const s=SITE(),n=s.notice,el=document.getElementById('vcn');if(!el)return;const bn=document.documentElement.lang==='bn'||document.body.classList.contains('bn');
  el.innerHTML=n&&n.on?`<div class="vcn ${n.tone}" role="status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-noi18n>${esc((bn&&n.bn)?n.bn:n.text)}</span></div>`:'';
@@ -1292,8 +1294,8 @@ const _vDoc=V.doctor;V.doctor=id=>{const h=_vDoc(id),st=(SITE().doctors||{})[id]
  return box?`<div class="vcds-w">${box}</div>`+h:h};
 function decorateDocs(){const d=SITE().doctors||{};document.querySelectorAll('#app a.dc[href^="#doctor-"]').forEach(a=>{if(a.querySelector('.dcs'))return;const st=d[a.getAttribute('href').slice(8)];if(!st||!st.limit)return;const t=st.status==='late'?['late',`${st.late} min late`]:st.status==='leave'?['leave','On leave today']:st.serving?['on',`Now serving #${st.serving}`]:null;if(t)a.querySelector('.ph')?.insertAdjacentHTML('beforeend',`<span class="dcs ${t[0]}">${t[1]}</span>`)})}
 new MutationObserver(()=>decorateDocs()).observe(document.getElementById('app'),{childList:true,subtree:true});
-addEventListener('storage',e=>{if(e.key!=='vc_site')return;drawNotice();const h=location.hash.slice(1);if(h==='tests'||h.startsWith('doctor')){const y=scrollY;route();scrollTo(0,y)}});
 drawNotice();new MutationObserver(drawNotice).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.VCLIVE&&VCLIVE.hook(V,route);
 window.addEventListener('hashchange',route);
 window.addEventListener('resize',()=>{const s=$('#slides');if(s){const i=$$('#dots i').findIndex(d=>d.classList.contains('on'));s.scrollTo({left:Math.max(0,i)*s.clientWidth})}});
 $('#yr').textContent=new Date().getFullYear();
