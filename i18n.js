@@ -3,6 +3,7 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'A little preparation gives more accurate results and a smoother visit.': 'সামান্য প্রস্তুতিতে ফলাফল আরও নির্ভুল হয় এবং ভিজিট হয় সহজ।',
     'Other doctors you may want to see': 'আরও যেসব ডাক্তার দেখাতে পারেন', 'Doctors you may want to see': 'যেসব ডাক্তার দেখাতে পারেন', 'Our doctors': 'আমাদের ডাক্তার', 'See all doctors': 'সব ডাক্তার দেখুন',
     'Explore our centres': 'আমাদের সেন্টারগুলো দেখুন', 'All centres': 'সব সেন্টার', 'Helpful pages': 'প্রয়োজনীয় পেজ', 'Useful information for patients': 'রোগীদের জন্য প্রয়োজনীয় তথ্য',
     'Visitor & patient guide': 'দর্শনার্থী ও রোগী নির্দেশিকা', 'Opening hours, test preparation and what happens on the day.': 'খোলার সময়, টেস্টের প্রস্তুতি এবং সেদিন কী কী হবে।',
