@@ -3,6 +3,8 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Modern Lab': 'আধুনিক ল্যাব', '& Imaging': 'ও ইমেজিং', 'Automated lab, digital X-ray, ultrasound, CT and MRI under one roof.': 'এক ছাদের নিচে স্বয়ংক্রিয় ল্যাব, ডিজিটাল এক্স-রে, আল্ট্রাসাউন্ড, সিটি ও এমআরআই।',
+    'Specialist Doctors': 'বিশেষজ্ঞ ডাক্তার', 'Experienced consultants see patients in our daily evening chambers.': 'অভিজ্ঞ কনসালট্যান্টরা প্রতিদিন সন্ধ্যায় আমাদের চেম্বারে রোগী দেখেন।',
     'About Verdant Care': 'ভার্ড্যান্ট কেয়ার সম্পর্কে', 'Trusted diagnostics, delivered with care': 'যত্নের সাথে নির্ভরযোগ্য রোগনির্ণয়',
     'Verdant Care is a modern diagnostic centre and specialist chamber in Riverside. Our automated lab, digital imaging and experienced doctors work together so every patient gets accurate results, clear explanations and a calm, friendly visit.': 'ভার্ড্যান্ট কেয়ার রিভারসাইডের একটি আধুনিক ডায়াগনস্টিক সেন্টার ও বিশেষজ্ঞ চেম্বার। আমাদের স্বয়ংক্রিয় ল্যাব, ডিজিটাল ইমেজিং আর অভিজ্ঞ ডাক্তাররা একসাথে কাজ করেন, যাতে প্রতিটি রোগী পান নির্ভুল ফলাফল, স্পষ্ট ব্যাখ্যা আর শান্ত, আন্তরিক পরিবেশ।',
     'Fully automated, quality-controlled laboratory': 'সম্পূর্ণ স্বয়ংক্রিয় ও মাননিয়ন্ত্রিত ল্যাবরেটরি', 'Digital X-ray, ultrasound, CT and MRI under one roof': 'এক ছাদের নিচে ডিজিটাল এক্স-রে, আল্ট্রাসাউন্ড, সিটি ও এমআরআই',
