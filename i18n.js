@@ -3,6 +3,13 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'About Verdant Care': 'ভার্ড্যান্ট কেয়ার সম্পর্কে', 'Trusted diagnostics, delivered with care': 'যত্নের সাথে নির্ভরযোগ্য রোগনির্ণয়',
+    'Verdant Care is a modern diagnostic centre and specialist chamber in Riverside. Our automated lab, digital imaging and experienced doctors work together so every patient gets accurate results, clear explanations and a calm, friendly visit.': 'ভার্ড্যান্ট কেয়ার রিভারসাইডের একটি আধুনিক ডায়াগনস্টিক সেন্টার ও বিশেষজ্ঞ চেম্বার। আমাদের স্বয়ংক্রিয় ল্যাব, ডিজিটাল ইমেজিং আর অভিজ্ঞ ডাক্তাররা একসাথে কাজ করেন, যাতে প্রতিটি রোগী পান নির্ভুল ফলাফল, স্পষ্ট ব্যাখ্যা আর শান্ত, আন্তরিক পরিবেশ।',
+    'Fully automated, quality-controlled laboratory': 'সম্পূর্ণ স্বয়ংক্রিয় ও মাননিয়ন্ত্রিত ল্যাবরেটরি', 'Digital X-ray, ultrasound, CT and MRI under one roof': 'এক ছাদের নিচে ডিজিটাল এক্স-রে, আল্ট্রাসাউন্ড, সিটি ও এমআরআই',
+    'Daily specialist doctor chambers': 'প্রতিদিন বিশেষজ্ঞ ডাক্তারের চেম্বার', 'Online reports and home sample collection': 'অনলাইন রিপোর্ট ও বাসা থেকে নমুনা সংগ্রহ',
+    '10+': '১০+', '40+': '৪০+',
+    'Years of service': 'বছরের সেবা', 'Specialist doctors': 'বিশেষজ্ঞ ডাক্তার', 'More about us': 'আমাদের সম্পর্কে আরও জানুন',
+    'Open every day': 'প্রতিদিন খোলা', '8 AM – 10 PM': 'সকাল ৮টা – রাত ১০টা',
     'Accurate reports, peace of mind. Your health is our promise.': 'নির্ভুল রিপোর্ট, নিশ্চিন্ত মন। আপনার সুস্থতাই আমাদের অঙ্গীকার।',
     'Check out our lab tests and packages.': 'আমাদের ল্যাব টেস্ট ও হেলথ প্যাকেজ দেখুন।',
     'Choose by name, specialty and more.': 'নাম, বিশেষত্ব ও আরও অনেক কিছু দিয়ে খুঁজুন।',
