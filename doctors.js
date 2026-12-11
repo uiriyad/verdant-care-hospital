@@ -143,7 +143,7 @@ const DOCTORS = [
   exp: 11, patients: '9,000+', rating: 4.8,
   langs: ['Bangla', 'English'],
   days: T('Sat – Thu', 'শনি – বৃহস্পতি'), time: T('10:00 AM – 1:00 PM', 'সকাল ১০টা – দুপুর ১টা'), room: T('Chamber 105, 1st floor', 'চেম্বার ১০৫, ১ম তলা'), fee: 800,
-  photo: '',
+  photo: 'assets/doctors/sadia-islam.jpg',
   av: {s:'#e8c29e',h:'bun',hc:'#1d1410',sh:'#0b8a3a',g:0},
   bio: T('Dr. Sadia Islam looks after newborns, children and teenagers: fever, cough and asthma, growth and nutrition, vaccines and allergies. Parents value her gentle, child-friendly manner and clear home-care advice.',
          'ডা. সাদিয়া ইসলাম নবজাতক, শিশু ও কিশোরদের চিকিৎসা দেন: জ্বর, কাশি ও হাঁপানি, বৃদ্ধি ও পুষ্টি, টিকা ও অ্যালার্জি। তাঁর কোমল, শিশুবান্ধব আচরণ ও ঘরে যত্নের পরিষ্কার পরামর্শ অভিভাবকদের কাছে প্রিয়।'),

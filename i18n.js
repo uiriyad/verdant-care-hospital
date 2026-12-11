@@ -3,6 +3,11 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Centres': 'সেন্টারসমূহ', 'Specialists': 'বিশেষজ্ঞ', 'Key services': 'প্রধান সেবা', 'Days a week': 'সপ্তাহে দিন', 'Same day': 'একই দিনে', 'Most reports': 'বেশিরভাগ রিপোর্ট',
+    'Overview': 'সংক্ষিপ্ত পরিচিতি', 'Our services': 'আমাদের সেবা', 'Why choose us': 'কেন আমাদের বেছে নেবেন', 'Care you can trust': 'যে সেবায় ভরসা রাখা যায়', 'Your visit': 'আপনার ভিজিট', 'How it works': 'যেভাবে কাজ করে',
+    'Our team': 'আমাদের টিম', 'Our specialists': 'আমাদের বিশেষজ্ঞগণ', 'Our patient coordinators will match you with the right consultant for this centre.': 'আমাদের পেশেন্ট কো-অর্ডিনেটর এই সেন্টারের জন্য সঠিক কনসালট্যান্ট খুঁজে দেবেন।',
+    'Browse all doctors': 'সব ডাক্তার দেখুন', 'Need help choosing the right test or doctor?': 'সঠিক টেস্ট বা ডাক্তার বাছাইয়ে সাহায্য লাগবে?', 'Call our hotline or book online. We will guide you step by step.': 'হটলাইনে কল করুন বা অনলাইনে বুক করুন। আমরা ধাপে ধাপে আপনাকে সাহায্য করব।',
+    'Explore': 'আরও দেখুন', 'Other centres': 'অন্যান্য সেন্টার', 'Dietary and Patient Nutrition Centre': 'ডায়েটারি ও পেশেন্ট নিউট্রিশন সেন্টার', 'Female Surgery Centre': 'ফিমেল সার্জারি সেন্টার',
     'About us': 'আমাদের সম্পর্কে', 'Accurate diagnosis, specialist care and a kind word for every patient': 'নির্ভুল রোগনির্ণয়, বিশেষজ্ঞ চিকিৎসা আর প্রত্যেক রোগীর জন্য আন্তরিক যত্ন',
     'Verdant Care brings modern laboratory and imaging, experienced specialist doctors and a patient-first team together under one roof in Riverside.': 'ভার্ড্যান্ট কেয়ার রিভারসাইডে এক ছাদের নিচে এনেছে আধুনিক ল্যাব ও ইমেজিং, অভিজ্ঞ বিশেষজ্ঞ ডাক্তার এবং রোগীকে প্রাধান্য দেওয়া একটি টিম।',
     'Who we are': 'আমরা কারা', 'We combine modern diagnostics, specialist doctors and patient-centred care to give every family accuracy, comfort and trust, with a commitment to excellence.': 'আধুনিক রোগনির্ণয়, বিশেষজ্ঞ ডাক্তার ও রোগীকেন্দ্রিক সেবা একসাথে মিলিয়ে আমরা প্রতিটি পরিবারকে দিই নির্ভুলতা, স্বস্তি ও আস্থা, শ্রেষ্ঠত্বের অঙ্গীকারে।',
@@ -246,6 +251,8 @@
   const look = s => BN[s] ?? lower[s.toLowerCase()];
   const shortName = s => { for (const k in BN) if (k.startsWith('Dr. ') && k.split(' ').slice(0, 2).join(' ') === s) return BN[k].split(' ').slice(0, 2).join(' '); return null; };
   const RULES = [
+    [/^About the (.+)$/, m => `${tr(m[1]) || m[1]} সম্পর্কে`],
+    [/^(.+) in Riverside · Verdant Care Hospital$/, m => `রিভারসাইডে ${tr(m[1]) || m[1]} · ভার্ড্যান্ট কেয়ার হাসপাতাল`],
     [/^When should you see a (.+) specialist\?$/, m => `কখন ${tr(m[1]) || m[1]} বিশেষজ্ঞ দেখাবেন?`],
     [/^(Dr\. .+) treats a wide range of (.+) conditions\. These are the most common reasons patients visit\.$/, m => `${tr(m[1]) || m[1]} ${tr(m[2]) || m[2]} বিষয়ক নানা রোগের চিকিৎসা করেন। রোগীরা সাধারণত যেসব কারণে আসেন তা নিচে দেওয়া হলো।`],
     [/^[\d.,+%:\s–-]+$/, m => num(m[0])],
