@@ -321,6 +321,16 @@ footer .logo b{color:#16324f}footer .logo small{color:#16324f}
 @media(max-width:400px){.logo span{display:none}}
 @media(max-width:520px){.hcta{min-height:44px;padding:0 16px;font-size:14px}.hd{height:76px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* full-width hero banner */
+@media(min-width:861px){
+.hfirst{padding-bottom:0}
+.hfirst .hwrap{max-width:none;overflow:hidden;align-items:flex-end;min-height:420px}
+.hfirst .htext{padding:48px 0 80px}
+.hero2 .himg{left:0;right:auto;width:100%;background-position:50% 58%;-webkit-mask-image:none;mask-image:none}
+.hfirst .hwrap::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,244,239,.96) 0,rgba(247,244,239,.88) 30%,rgba(247,244,239,.35) 48%,rgba(247,244,239,0) 62%)}
+.hq{margin-top:0}
+}
 </style>
 </head>
 <body>
