@@ -649,6 +649,66 @@ html[lang=bn] .lgt small{font-size:10.6px}
 @media(max-width:1000px){.cenwhy,.cenoth{grid-template-columns:1fr 1fr}.cenov{grid-template-columns:1fr;gap:30px}.cenh h1{font-size:40px}.cens h2{font-size:34px}}
 @media(max-width:640px){.cenh{min-height:440px}.cenh h1{font-size:30px}.centag{font-size:17px}.cenbar .wrap{grid-template-columns:1fr 1fr}.cenbar .wrap div:nth-child(3){border-left:0}.cenbar .wrap div{border-top:1px solid rgba(22,50,79,.08);padding:18px}.cenbar b{font-size:22px}.cenwhy,.cenoth{grid-template-columns:1fr}.cens{padding-top:48px}.cens h2{font-size:28px}.cencta{padding:30px 24px}.cencta h2{font-size:24px}}
 .cenh .wrap,.abph .wrap{width:100%}
+
+/* compact stats bar */
+.cenbar{margin-top:-34px}
+.cenbar .wrap{display:flex;flex-wrap:wrap;width:max-content;max-width:calc(100% - 40px);border-radius:18px;padding:6px}
+.cenbar .wrap div{display:flex;align-items:baseline;gap:8px;padding:12px 22px}
+.cenbar b{font-size:20px;line-height:1}.cenbar span{font-size:14px}
+@media(max-width:640px){.cenbar .wrap{width:auto;display:grid;grid-template-columns:1fr 1fr}.cenbar .wrap div{padding:12px 14px;border-top:0}.cenbar .wrap div:nth-child(n+3){border-top:1px solid rgba(22,50,79,.08)}.cenbar b{font-size:18px}}
+.vislead{margin-top:14px;font-size:17px;line-height:1.7;color:var(--ink);max-width:760px}
+.cencond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.cencond div{display:flex;gap:12px;align-items:center;padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,#fff);border:1px solid color-mix(in srgb,var(--ac) 18%,#fff)}
+.cencond span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff}.cencond svg{width:16px;height:16px}.cencond b{font-weight:600;color:#16324f;line-height:1.4}
+.cenprep,.visprep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.cenprep{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cenprep div,.visprep div{padding:24px;border-radius:22px;background:#fff;box-shadow:0 2px 14px rgba(16,35,55,.06)}
+.vispn{font-size:30px;font-weight:800;color:color-mix(in srgb,var(--ac,#098633) 35%,#fff);line-height:1}
+.cenprep h3,.visprep h3{margin-top:12px;font-size:18px;color:#16324f}.cenprep p,.visprep p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink)}
+/* visitors page */
+.vis{--ac:#098633}
+.visq{position:relative;z-index:2;margin-top:-50px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.visq>div{display:flex;gap:14px;padding:22px;border-radius:22px;background:#fff;box-shadow:0 16px 36px rgba(16,35,55,.12);border-top:5px solid var(--ac)}
+.visqi{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ac);color:#fff}.visqi svg{width:24px;height:24px}
+.visq h3{font-size:15px;color:var(--muted);font-weight:600}.visq b{display:block;margin-top:4px;font-size:17px;color:#16324f}.visq p{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.visday{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.visimg{border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 14px 34px rgba(16,35,55,.12)}.visimg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.vissteps{list-style:none;padding:0;margin-top:26px;display:grid;gap:14px}
+.vissteps li{display:flex;gap:16px;padding:18px 20px;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(16,35,55,.05)}
+.vissteps li>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffcc37;color:#16324f;font-weight:800}
+.vissteps h3{font-size:18px;color:#16324f}.vissteps p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--ink)}
+.visfac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.visfac div{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;color:#16324f}
+.visfac span{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff}.visfac svg{width:22px;height:22px}
+.visfac .c0{background:#e3f4e8}.visfac .c0 svg{color:#098633}.visfac .c1{background:#fff3cf}.visfac .c1 svg{color:#b98600}
+.visfac .c2{background:#e2f0f6}.visfac .c2 svg{color:#0f6e8c}.visfac .c3{background:#f8e4ec}.visfac .c3 svg{color:#c23b6b}
+.visfac b{font-weight:600;line-height:1.35}
+.vis2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.visbox{padding:36px;border-radius:26px}.visbox h2{font-size:30px!important}
+.visbox.g{background:var(--green);color:#fff}.visbox.g h2{color:#fff}.visbox.y{background:#ffcc37}.visbox.y h2{color:#16324f}
+.visbox ul{display:grid;gap:12px;margin-top:20px}.visbox li{display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.visbox svg{flex:none;width:20px;height:20px;margin-top:3px}.visbox.g svg{color:#ffcc37}.visbox.y svg{color:#098633}.visbox.y li{color:#16324f}
+.visloc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:stretch}
+.visloc>div:first-child{padding:32px;border-radius:24px;background:#fff;box-shadow:0 2px 14px rgba(16,35,55,.06)}
+.visloc h3{font-size:22px;color:#16324f}.visloc>div>p{margin-top:6px;color:var(--muted)}
+.visloc ul{display:grid;gap:12px;margin:20px 0 24px}.visloc li{display:flex;gap:12px;align-items:center}.visloc li svg{flex:none;width:22px;height:22px;color:var(--green)}
+.vismap{position:relative;border-radius:24px;overflow:hidden;min-height:280px}.vismap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vismap .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#ffcc37;color:#16324f;box-shadow:0 0 0 12px rgba(255,204,55,.35)}.vismap .pin svg{width:26px;height:26px}
+@media(max-width:1000px){.visq,.visfac,.cencond,.cenprep{grid-template-columns:1fr 1fr}.visprep{grid-template-columns:1fr 1fr}.visday{grid-template-columns:1fr;gap:30px}.visimg{aspect-ratio:16/10}}
+@media(max-width:640px){.visq,.visfac,.cencond,.cenprep,.visprep,.vis2,.visloc{grid-template-columns:1fr}.visbox{padding:26px}}
+
+/* related blocks */
+.rel{padding:70px 0 0}.rel h2{font-size:36px;font-weight:600;color:#16324f;line-height:1.2}
+.relh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rel .dg,.rel .cenoth{margin-top:26px}
+.relhelp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.relhelp a{position:relative;display:flex;gap:14px;padding:22px 56px 22px 22px;border-radius:22px;background:#fff;box-shadow:0 2px 14px rgba(16,35,55,.06);border-left:5px solid var(--ac);transition:transform .25s,box-shadow .25s}
+.relhelp a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,35,55,.1)}
+.relhelp a>span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac)}.relhelp svg{width:22px;height:22px}
+.relhelp b{color:#16324f;font-size:17px}.relhelp p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.relhelp .ar{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.dp .rel{padding-top:50px}
+@media(max-width:900px){.relhelp{grid-template-columns:1fr}.rel h2{font-size:28px}}
 </style>
 </head>
 <body>
@@ -833,17 +893,23 @@ return `<article class="cen" style="--ac:${ac}">
 <div class="cenbar"><div class="wrap"><div><b>${docs.length||'—'}</b><span>Specialists</span></div><div><b>${(k.services||[]).length}</b><span>Key services</span></div><div><b>6</b><span>Days a week</span></div><div><b>Same day</b><span>Most reports</span></div></div></div>
 <div class="wrap">
 <section class="cens cenov"><div><span class="ceneb">Overview</span><h2>About the ${c[1]}</h2><p>${k.intro||c[3]}</p></div><div class="censv"><h3>Our services</h3><ul>${(k.services||[]).map(x=>`<li><span>${CHK}</span>${x}</li>`).join('')}</ul></div></section>
+${k.conditions?`<section class="cens"><span class="ceneb">Conditions</span><h2>Common problems we help with</h2><p class="vislead">If you have any of these problems, our ${c[1]} can help you find the cause and the right treatment.</p><div class="cencond">${k.conditions.map(x=>`<div><span>${CHK}</span><b>${x}</b></div>`).join('')}</div></section>`:''}
+<section class="cens"><span class="ceneb">Before you come</span><h2>Preparing for your visit</h2><div class="cenprep">${CENTRE_PREP.map((p,i)=>`<div><span class="vispn">${String(i+1).padStart(2,'0')}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></section>
 <section class="cens"><span class="ceneb">Why choose us</span><h2>Care you can trust</h2><div class="cenwhy">${CENTRE_WHY.map(w=>`<div><span class="cenwi">${ic(w[0])}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('')}</div></section>
 <section class="cens"><span class="ceneb">Your visit</span><h2>How it works</h2><ol class="visit">${DOC_VISIT.map((v,i)=>`<li><span class="vn">${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></li>`).join('')}</ol></section>
 <section class="cens"><span class="ceneb">Our team</span><h2>Our specialists</h2>${docs.length?`<div class="dg">${docs.map(docCard).join('')}</div>`:`<div class="cenempty"><p>Our patient coordinators will match you with the right consultant for this centre.</p><a href="#doctors" class="btn btn-o">Browse all doctors</a></div>`}</section>
 <section class="cens"><span class="ceneb">FAQ</span><h2>Frequently asked questions</h2>${faqList(CENTRE_FAQ)}</section>
 <section class="cencta"><div><h2>Need help choosing the right test or doctor?</h2><p>Call our hotline or book online. We will guide you step by step.</p></div><div class="cenbtn"><a href="#book" class="btn btn-g">Book now ${RA}</a><a href="tel:+8809600000000" class="btn cenw">Call hotline</a></div></section>
-<section class="cens"><span class="ceneb">Explore</span><h2>Other centres</h2><div class="cenoth">${others.slice(0,4).map(o=>{const ok=CENTRE_INFO[o[0]]||{};return `<a href="#centre-${o[0]}" class="ceno" style="--ac:${ok.accent||'#098633'}"><img src="${ok.img||'assets/hero-building.jpg'}" alt="" loading="lazy" style="object-position:${ok.pos||'50% 50%'}"><span class="cenoi">${ic(o[2])}</span><b>${o[1]}</b><i class="ar">${ARR}</i></a>`}).join('')}</div></section>
+${relDocs('','Doctors you may want to see')}${relHelp('')}<section class="cens"><span class="ceneb">Explore</span><h2>Other centres</h2><div class="cenoth">${others.slice(0,4).map(o=>{const ok=CENTRE_INFO[o[0]]||{};return `<a href="#centre-${o[0]}" class="ceno" style="--ac:${ok.accent||'#098633'}"><img src="${ok.img||'assets/hero-building.jpg'}" alt="" loading="lazy" style="object-position:${ok.pos||'50% 50%'}"><span class="cenoi">${ic(o[2])}</span><b>${o[1]}</b><i class="ar">${ARR}</i></a>`}).join('')}</div></section>
 </div></article>`};
 V.departments=()=>page('Departments','Departments','Every department, with its consultants and booking in one place.',`<div class="deps">${DEPTS.map(d=>`<div class="dep" id="dep-${d[0].replace(/\W+/g,'-').toLowerCase()}"><span style="font-size:32px;color:var(--green)">${ic(d[1])}</span><h4>${d[0]}</h4><p>${d[2]}</p><a href="#doctors" data-filter="${esc(d[0])}">View doctors →</a></div>`).join('')}</div>`);
 let docFilter='All',docQuery='';
 V.doctors=()=>page('Find a doctor','Find a Doctor','Filter by specialty or search by name, then open a profile to book.',`${catChips('dlist',docFilter)}<div class="tools"><label class="fld">Search<input id="dq" type="search" placeholder="Name or specialty" value="${esc(docQuery)}"></label></div><div class="dg" id="dlist"></div>`);
 const drawDocs=()=>{const l=$('#dlist');if(!l)return;const q=docQuery.toLowerCase();const r=DOCS.filter(d=>(docFilter==='All'||d.dept===docFilter)&&(d.name+d.dept+d.title+d.degrees).toLowerCase().includes(q));l.innerHTML=r.length?r.map(docCard).join(''):`<div class="empty">No doctors match. <button class="btn btn-o" id="clr" style="margin-left:10px">Clear search</button></div>`};
+const relDocs=(ex,title='Other doctors you may want to see')=>{const l=DOCS.filter(d=>d.id!==ex).slice(0,4);return l.length?`<section class="rel"><div class="relh"><div><span class="ceneb">Our doctors</span><h2>${title}</h2></div><a href="#doctors" class="tlink">See all doctors ${RA}</a></div><div class="dg">${l.map(docCard).join('')}</div></section>`:''};
+const relCentres=(ex,title='Explore our centres')=>{const l=CENTRES.filter(c=>c[0]!==ex).slice(0,4);return `<section class="rel"><div class="relh"><div><span class="ceneb">Centres</span><h2>${title}</h2></div><a href="#centres" class="tlink">All centres ${RA}</a></div><div class="cenoth">${l.map(o=>{const ok=CENTRE_INFO[o[0]]||{};return `<a href="#centre-${o[0]}" class="ceno" style="--ac:${ok.accent||'#098633'}"><img src="${ok.img||'assets/hero-building.jpg'}" alt="" loading="lazy" style="object-position:${ok.pos||'50% 50%'}"><span class="cenoi">${ic(o[2])}</span><b>${o[1]}</b><i class="ar">${ARR}</i></a>`}).join('')}</div></section>`};
+const HELP=[['#visitors','users','#098633','Visitor & patient guide','Opening hours, test preparation and what happens on the day.'],['#doctors','doc','#0f6e8c','Find a doctor','Filter specialists by category and see their chamber times.'],['#departments','lab','#b98600','Tests & services','Lab tests, imaging and health check-up packages.'],['#book','cal','#c23b6b','Book an appointment','Choose a doctor and time online in a minute.']];
+const relHelp=(ex)=>`<section class="rel"><div class="relh"><div><span class="ceneb">Helpful pages</span><h2>Useful information for patients</h2></div></div><div class="relhelp">${HELP.filter(h=>h[0]!==ex).slice(0,3).concat(HELP.filter(h=>h[0]===ex).length?[]:[]).map(h=>`<a href="${h[0]}" style="--ac:${h[2]}"><span>${ic(h[1])}</span><div><b>${h[3]}</b><p>${h[4]}</p></div><i class="ar">${ARR}</i></a>`).join('')}</div></section>`;
 const stars=n=>`<span class="stars" aria-label="${n} out of 5">${'★'.repeat(Math.round(n))}${'☆'.repeat(5-Math.round(n))}</span>`;
 V.doctor=id=>{const d=DOCS.find(x=>x.id===id);if(!d)return V.notfound();const ci=DOC_CAT_INFO[d.dept];const rel=DOCS.filter(x=>x.dept===d.dept&&x.id!==d.id);const tl=(rows)=>`<ol class="tl">${rows.map(r=>`<li><span class="yr">${r[0]}</span><div><b>${r[1]}</b><p>${r[2]}</p></div></li>`).join('')}</ol>`;
 return `<article class="dp" itemscope itemtype="https://schema.org/Physician">
@@ -867,6 +933,7 @@ ${ci?`<section id="dp-cond" class="dps"><h2>Conditions treated</h2><p>${d.name} 
 <section id="dp-faq" class="dps"><h2>Frequently asked questions</h2>${faqList(DOC_FAQ)}</section>
 <section class="dpcta"><div><h2>Book a consultation with ${d.name}</h2><p>${d.days} · ${d.time}</p></div><a href="#book" class="btn btn-g" data-pre-doc="${d.id}">Book now ${RA}</a></section>
 ${rel.length?`<section class="dps"><h2>More ${d.dept} specialists</h2><div class="dg">${rel.map(docCard).join('')}</div></section>`:''}
+${relDocs(d.id)}${relCentres('')}${relHelp('#doctors')}
 </div></article>`};
 function docSEO(d){
  const head=document.head;let m=head.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';head.appendChild(m)}
@@ -880,7 +947,28 @@ function docSEO(d){
 }
 V.book=()=>page('Book appointment','Book an Appointment','Choose a specialty, doctor and time. We confirm by phone within two working hours.',`<div class="two"><div class="panel" id="bookPanel"></div><div><div class="panel"><h3>Need help now?</h3><p>For chest pain, breathing difficulty, heavy bleeding or loss of consciousness, call the emergency line <b>555-0100</b> or your local emergency number. Do not book online.</p></div><div class="panel" id="myAppts"></div></div></div>`);
 V.appointments=V.book;
-V.visitors=()=>page('Visitors','Visitors &amp; Patients','Visiting hours, what to bring and how to find us.',`<div class="two"><div class="panel"><h3>Visiting hours</h3><table class="tbl"><tr><th>Area</th><th>Hours</th></tr><tr><td>General wards</td><td>10:00 – 13:00, 16:00 – 20:00</td></tr><tr><td>Intensive care</td><td>11:00 – 12:00, 18:00 – 19:00</td></tr><tr><td>Maternity</td><td>10:00 – 20:00 (partners anytime)</td></tr><tr><td>Children's ward</td><td>Parents anytime</td></tr></table></div><div class="panel"><h3>Guidelines</h3><ul class="list">${['Two visitors per patient at a time','Clean your hands on the way in and out','Children under 12 visit with an adult','Please keep phones on silent in clinical areas','Flowers are not allowed in intensive care'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div></div><div class="panel" style="margin-top:20px"><h3>Before your appointment</h3><ul class="list">${['Bring photo ID and any previous reports','Arrive 15 minutes early for registration','Bring a list of your current medicines','Check in at the main reception on the ground floor'].map(x=>`<li>${CHK}${x}</li>`).join('')}</ul></div>`);
+V.visitors=()=>{const q=[
+ ['clock','#098633','Opening hours','Sat – Thu: 7:00 AM – 10:00 PM','Friday: 3:00 PM – 10:00 PM'],
+ ['lab','#0f6e8c','Sample collection','Daily from 7:00 AM','Fasting tests best before 10:00 AM'],
+ ['doc','#b98600','Report delivery','Most reports the same day','SMS alert when your report is ready'],
+ ['ambulance','#c23b6b','Hotline','09600-000000','Open 7:00 AM – 10:00 PM']];
+const prep=[['Bring your documents','Photo ID, the doctor’s prescription, old reports and your list of medicines.'],['Check fasting rules','Blood sugar and lipid tests need 8 to 12 hours of fasting. Water is allowed.'],['Wear comfortable clothes','Loose sleeves for blood tests; avoid metal jewellery for X-ray, CT and MRI.'],['Ultrasound preparation','For a lower abdomen scan, drink 4 to 5 glasses of water an hour before and do not pass urine.'],['Tell us about pregnancy','Always tell the staff if you are or might be pregnant before any X-ray or CT.'],['Arrive a little early','Come 15 minutes before your time for registration and payment.']];
+const steps=[['Register at reception','Show your prescription. We create your patient ID and tell you the cost.'],['Pay and get your token','Pay by cash, card or mobile banking. Your token number shows on the screen.'],['Give samples or have your scan','Our staff guide you to the right room. Most samples take only a few minutes.'],['Collect your report','Get an SMS when it is ready. Collect it at the desk or download it online.']];
+const fac=[['users','Wheelchair and elderly help'],['heart','Separate women’s waiting area'],['baby','Breastfeeding room'],['pay','Card and mobile banking'],['globe','Free Wi-Fi'],['cal','Online booking'],['clock','Air-conditioned waiting lounge'],['doc','Pharmacy on the ground floor']];
+const rights=['Be treated with respect and dignity, whatever your age, gender, religion or income','Know the price of every test before you pay','Ask questions and get answers in simple language','Keep your reports and personal information private','Ask for a female staff member during any examination','Give feedback or make a complaint without fear'];
+const rules=['Please keep one attendant with each patient to reduce crowding','Clean your hands at the entrance and wear a mask if you have a cough or fever','Keep phones on silent in test rooms and doctor chambers','Smoking is not allowed anywhere in the building','Please queue by your token number and help elderly patients go first'];
+const vfaq=[['Do I need an appointment for blood tests?','No. Walk in during opening hours. For ultrasound, CT and MRI, booking a time saves waiting.'],['Can someone else collect my report?','Yes. They need your money receipt or report code and their own photo ID.'],['Is parking available?','Yes, limited parking is available beside the building, and rickshaws and CNGs can drop you at the main gate.'],['Do you have home sample collection?','Yes. Call the hotline and a trained technologist will visit your home at your chosen time.']];
+return `<article class="vis">
+<section class="cenh vish" style="--ac:#098633"><img src="assets/about-reception.jpg" alt="The welcoming reception at Verdant Care" style="object-position:50% 50%"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <span>Visitors &amp; Patients</span></div><h1>Your visit to Verdant Care, made simple</h1><p class="centag">Everything patients and families need to know before they come: opening hours, how to prepare for tests, what happens on the day and how to get your reports.</p><div class="cenbtn"><a href="#book" class="btn btn-g">Book now ${RA}</a><a href="#contact" class="btn cenw">Get directions</a></div></div></section>
+<div class="wrap"><div class="visq">${q.map(x=>`<div style="--ac:${x[1]}"><span class="visqi">${ic(x[0])}</span><div><h3>${x[2]}</h3><b>${x[3]}</b><p>${x[4]}</p></div></div>`).join('')}</div>
+<section class="cens"><span class="ceneb">Before you come</span><h2>How to prepare for your tests</h2><p class="vislead">Good preparation gives more accurate results and saves you a second visit. Here is what most patients need to know.</p><div class="visprep">${prep.map((p,i)=>`<div><span class="vispn">${String(i+1).padStart(2,'0')}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></section>
+<section class="cens visday"><div class="visimg"><img src="assets/why-qa.jpg" alt="Laboratory staff processing patient samples" loading="lazy"></div><div><span class="ceneb">On the day</span><h2>What happens when you arrive</h2><ol class="vissteps">${steps.map((p,i)=>`<li><span>${i+1}</span><div><h3>${p[0]}</h3><p>${p[1]}</p></div></li>`).join('')}</ol></div></section>
+<section class="cens"><span class="ceneb">Facilities</span><h2>Comfort for patients and families</h2><div class="visfac">${fac.map((f,i)=>`<div class="c${i%4}"><span>${ic(f[0])}</span><b>${f[1]}</b></div>`).join('')}</div></section>
+<section class="cens vis2"><div class="visbox g"><h2>Your rights as a patient</h2><ul>${rights.map(r=>`<li>${CHK}<span>${r}</span></li>`).join('')}</ul></div><div class="visbox y"><h2>Visitor guidelines</h2><ul>${rules.map(r=>`<li>${CHK}<span>${r}</span></li>`).join('')}</ul></div></section>
+<section class="cens"><span class="ceneb">Find us</span><h2>How to reach us</h2><div class="visloc"><div><h3>Verdant Care Diagnostic Centre</h3><p>100 Greenway Avenue, Riverside</p><ul><li>${ic('globe')}<span>5 minutes’ walk from Riverside Central bus stop</span></li><li>${ic('ambulance')}<span>Rickshaw and CNG drop-off at the main gate</span></li><li>${ic('users')}<span>Lift and ramp access to every floor</span></li></ul><a href="#contact" class="btn btn-g">Contact us ${RA}</a></div><div class="vismap" aria-hidden="true"><img src="assets/hero-building.jpg" alt="" loading="lazy"><span class="pin">${ic('globe')}</span></div></div></section>
+<section class="cens"><span class="ceneb">FAQ</span><h2>Common questions from visitors</h2>${faqList(vfaq)}</section>
+${relDocs('','Meet our specialist doctors')}${relCentres('')}${relHelp('#visitors')}<section class="cencta" style="--ac:#098633"><div><h2>Ready for your visit?</h2><p>Book online in a minute, or call us and we will help you choose the right test.</p></div><div class="cenbtn"><a href="#book" class="btn btn-g">Book now ${RA}</a><a href="tel:+8809600000000" class="btn cenw">Call hotline</a></div></section>
+<div style="height:60px"></div></div></article>`};
 V.stories=()=>page('Patient stories','Patient Stories','Experiences shared by people we have cared for.',`<div class="sg">${STORIES.map(storyCard).join('')}</div><p class="note">Sample stories shown for layout; replace with your patients' consented stories.</p>`);
 V.about=sub=>`<div class="abp">
 <section class="abph"><img src="assets/hero-baby.jpg" alt="A Verdant Care doctor gently examining a baby"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <span>About us</span></div><h1>Accurate diagnosis, specialist care and a kind word for every patient</h1><p>Verdant Care brings modern laboratory and imaging, experienced specialist doctors and a patient-first team together under one roof in Riverside.</p></div></section>
