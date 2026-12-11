@@ -3,10 +3,12 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
-    'Find a Doctor\u200b': 'ডাক্তার খুঁজুন (Find a Doctor)', 'Choose by name, specialty and more.': 'নাম, বিশেষত্ব ও আরও অনেক কিছু দিয়ে খুঁজুন।',
-    'Centre of Excellence\u200b': 'সেন্টার অব এক্সিলেন্স (Centre of Excellence)', 'World-class specialized care centers.': 'বিশ্বমানের বিশেষায়িত সেবাকেন্দ্র।',
-    'Book Appointment\u200b': 'অ্যাপয়েন্টমেন্ট বুক করুন (Book Appointment)', 'Schedule your visit online easily.': 'সহজেই অনলাইনে ভিজিটের সময় ঠিক করুন।',
-    'Send Inquiry\u200b': 'প্রশ্ন পাঠান (Send Inquiry)', 'Get answers to your medical questions.': 'আপনার চিকিৎসা-সংক্রান্ত প্রশ্নের উত্তর পান।', 'Quick actions': 'দ্রুত সেবা',
+    'Accurate reports, peace of mind. Your health is our promise.': 'নির্ভুল রিপোর্ট, নিশ্চিন্ত মন। আপনার সুস্থতাই আমাদের অঙ্গীকার।',
+    'Check out our lab tests and packages.': 'আমাদের ল্যাব টেস্ট ও হেলথ প্যাকেজ দেখুন।',
+    'Choose by name, specialty and more.': 'নাম, বিশেষত্ব ও আরও অনেক কিছু দিয়ে খুঁজুন।',
+    'World-class specialized care centers.': 'বিশ্বমানের বিশেষায়িত সেবাকেন্দ্র।',
+    'Schedule your visit online easily.': 'সহজেই অনলাইনে ভিজিটের সময় ঠিক করুন।',
+    'Get answers to your medical questions.': 'আপনার চিকিৎসা-সংক্রান্ত প্রশ্নের উত্তর পান।', 'Quick actions': 'দ্রুত সেবা',
     'Trusted diagnostic care with advanced technology and expert support': 'আধুনিক প্রযুক্তি আর বিশেষজ্ঞের সহায়তায় আস্থার ডায়াগনস্টিক সেবা',
     'Verdant Care is a diagnostic centre in Riverside with an automated lab, modern imaging and specialist doctor chambers, so you get accurate reports and clear advice in one visit.': 'ভার্ড্যান্ট কেয়ার রিভারসাইডের একটি ডায়াগনস্টিক সেন্টার। স্বয়ংক্রিয় ল্যাব, আধুনিক ইমেজিং আর বিশেষজ্ঞ ডাক্তারের চেম্বার, এক ভিজিটেই নির্ভুল রিপোর্ট ও স্পষ্ট পরামর্শ।',
     'Choose a specialist doctor for your health needs.': 'আপনার প্রয়োজন অনুযায়ী বিশেষজ্ঞ ডাক্তার বেছে নিন।', 'Make an appointment online in a minute.': 'এক মিনিটেই অনলাইনে অ্যাপয়েন্টমেন্ট নিন।',
