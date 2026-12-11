@@ -3,6 +3,9 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Book now': 'এখনই বুক করুন',
+    'Conditions': 'রোগসমূহ', 'Conditions treated': 'যেসব রোগের চিকিৎসা করেন', 'Tests available in our centre': 'আমাদের সেন্টারে যেসব টেস্ট হয়', 'See all tests and prices': 'সব টেস্ট ও মূল্য দেখুন',
+    'What to expect at your visit': 'ভিজিটে কী কী হবে', 'In an emergency, such as severe chest pain or difficulty breathing, go to the nearest hospital emergency immediately.': 'জরুরি অবস্থায়, যেমন তীব্র বুকে ব্যথা বা শ্বাসকষ্টে, অবিলম্বে নিকটস্থ হাসপাতালের জরুরি বিভাগে যান।',
     'All specialists': 'সকল বিশেষজ্ঞ', 'Years experience': 'বছরের অভিজ্ঞতা', 'Patients treated': 'রোগী দেখেছেন', 'Patient rating': 'রোগীদের রেটিং',
     'Book appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন', 'Call hotline': 'হটলাইনে কল করুন', 'Chamber schedule': 'চেম্বারের সময়সূচি', 'Days': 'দিন', 'Time': 'সময়', 'Location': 'অবস্থান',
     'Consultation fee': 'পরামর্শ ফি', 'Languages': 'ভাষা', 'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'About': 'পরিচিতি', 'Education': 'শিক্ষাগত যোগ্যতা', 'Experience': 'অভিজ্ঞতা',
@@ -217,6 +220,8 @@
   const look = s => BN[s] ?? lower[s.toLowerCase()];
   const shortName = s => { for (const k in BN) if (k.startsWith('Dr. ') && k.split(' ').slice(0, 2).join(' ') === s) return BN[k].split(' ').slice(0, 2).join(' '); return null; };
   const RULES = [
+    [/^When should you see a (.+) specialist\?$/, m => `কখন ${tr(m[1]) || m[1]} বিশেষজ্ঞ দেখাবেন?`],
+    [/^(Dr\. .+) treats a wide range of (.+) conditions\. These are the most common reasons patients visit\.$/, m => `${tr(m[1]) || m[1]} ${tr(m[2]) || m[2]} বিষয়ক নানা রোগের চিকিৎসা করেন। রোগীরা সাধারণত যেসব কারণে আসেন তা নিচে দেওয়া হলো।`],
     [/^[\d.,+%:\s–-]+$/, m => num(m[0])],
     [/^(\d{4}) – now$/, m => `${num(m[1])} – বর্তমান`],
     [/^About (Dr\. .+)$/, m => `${tr(m[1]) || m[1]}-এর পরিচিতি`],
