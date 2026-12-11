@@ -3,6 +3,30 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'Test prices': 'টেস্টের মূল্য',
+    'Test prices & packages': 'টেস্টের মূল্য ও প্যাকেজ',
+    'Health packages': 'হেলথ প্যাকেজ',
+    'All tests': 'সব টেস্ট',
+    'Book this package': 'এই প্যাকেজ বুক করুন',
+    'Not needed': 'প্রয়োজন নেই',
+    'Test': 'টেস্ট',
+    'Price': 'মূল্য',
+    'Fasting': 'খালি পেটে',
+    'Report ready in': 'রিপোর্ট পাবেন',
+    'Staff login': 'স্টাফ লগইন',
+    'Search any test to see its price, whether you need to fast, and when the report is ready. Prices are the same at the counter.': 'যেকোনো টেস্ট খুঁজে মূল্য, খালি পেটে আসতে হবে কিনা এবং রিপোর্ট কখন পাবেন তা দেখুন। কাউন্টারেও একই মূল্য।',
+    'Morning sample': 'সকালের নমুনা',
+    'Full bladder': 'প্রস্রাব ধরে রাখুন',
+    '8–10 hours': '৮–১০ ঘণ্টা',
+    '10–12 hours': '১০–১২ ঘণ্টা',
+    'Haematology': 'হেমাটোলজি',
+    'Biochemistry': 'বায়োকেমিস্ট্রি',
+    'Hormone': 'হরমোন',
+    'Cardiac': 'কার্ডিয়াক',
+    'Serology': 'সেরোলজি',
+    'Clinical Pathology': 'ক্লিনিক্যাল প্যাথলজি',
+    'Microbiology': 'মাইক্রোবায়োলজি',
+    'Imaging': 'ইমেজিং',
     'A little preparation gives more accurate results and a smoother visit.': 'সামান্য প্রস্তুতিতে ফলাফল আরও নির্ভুল হয় এবং ভিজিট হয় সহজ।',
     'Other doctors you may want to see': 'আরও যেসব ডাক্তার দেখাতে পারেন', 'Doctors you may want to see': 'যেসব ডাক্তার দেখাতে পারেন', 'Our doctors': 'আমাদের ডাক্তার', 'See all doctors': 'সব ডাক্তার দেখুন',
     'Explore our centres': 'আমাদের সেন্টারগুলো দেখুন', 'All centres': 'সব সেন্টার', 'Helpful pages': 'প্রয়োজনীয় পেজ', 'Useful information for patients': 'রোগীদের জন্য প্রয়োজনীয় তথ্য',
@@ -342,7 +366,17 @@
   const lower = {}; for (const k in BN) lower[k.toLowerCase()] = BN[k];
   const look = s => BN[s] ?? lower[s.toLowerCase()];
   const shortName = s => { for (const k in BN) if (k.startsWith('Dr. ') && k.split(' ').slice(0, 2).join(' ') === s) return BN[k].split(' ').slice(0, 2).join(' '); return null; };
+  const bnN = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const RULES = [
+    [/^The doctor is running about (\d+) minutes late today\. Booked patients have been told by SMS\.$/, m => `ডাক্তার আজ প্রায় ${bnN(m[1])} মিনিট দেরিতে আসবেন। বুক করা রোগীদের SMS-এ জানানো হয়েছে।`],
+    [/^Not available today\. (.*) Call (.+) to move your serial\.$/, m => `ডাক্তার আজ চেম্বারে নেই। সিরিয়াল বদলাতে ${bnN(m[2])} নম্বরে কল করুন।`],
+    [/^Offer ends in (\d+) days$/, m => `অফার শেষ হবে ${bnN(m[1])} দিনে`],
+    [/^(\d+) hours?$/, m => `${bnN(m[1])} ঘণ্টা`],
+    [/^(\d+) days?$/, m => `${bnN(m[1])} দিন`],
+    [/^Now seeing serial (\d+) · (\d+) of (\d+) serials booked today$/, m => `এখন ${bnN(m[1])} নম্বর সিরিয়াল দেখছেন · আজ ${bnN(m[3])}টির মধ্যে ${bnN(m[2])}টি সিরিয়াল বুক হয়েছে`],
+    [/^Now serving #(\d+)$/, m => `এখন সিরিয়াল #${bnN(m[1])}`],
+    [/^(\d+) min late$/, m => `${bnN(m[1])} মিনিট দেরি`],
+    [/^On leave today$/, () => 'আজ ছুটিতে'],
     [/^If you have any of these problems, our (.+) can help you find the cause and the right treatment\.$/, m => `এসব সমস্যার কোনোটি থাকলে আমাদের ${tr(m[1]) || m[1]} কারণ খুঁজে সঠিক চিকিৎসা পেতে আপনাকে সাহায্য করবে।`],
     [/^About the (.+)$/, m => `${tr(m[1]) || m[1]} সম্পর্কে`],
     [/^(.+) in Riverside · Verdant Care Hospital$/, m => `রিভারসাইডে ${tr(m[1]) || m[1]} · ভার্ড্যান্ট কেয়ার হাসপাতাল`],
