@@ -771,6 +771,38 @@ html[lang=bn] h1,html[lang=bn] h2{letter-spacing:0!important;line-height:1.3!imp
 @media(max-width:1000px){.flow{grid-template-columns:1fr 1fr}.flow::before{display:none}.bandg{grid-template-columns:1fr 1fr}.prepbox{grid-template-columns:1fr}}
 @media(max-width:640px){.flow,.bandg,.prepl2{grid-template-columns:1fr}.prepbox{padding:26px}.band{padding:50px 0;margin-top:56px}}
 .cen{overflow-x:clip}.cen .band{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+
+/* =========================================================
+   SPACING SYSTEM — same rhythm on every page
+   --sec: space above and below each section (two sections = 140px apart on desktop)
+   --head: space between a section heading and its content
+   --gap:  space between cards in any grid
+   ========================================================= */
+:root{--sec:70px;--head:32px;--gap:20px}
+@media(max-width:700px){:root{--sec:44px;--head:24px;--gap:14px}}
+.s,.ab,.abps,.dps,.rel,.cens{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important}
+.cens+.cens,.rel+.rel,.dps+.dps,.cens+.rel,.rel+.cens,.abps+.abps{padding-top:0!important}
+.cens+.cens,.rel+.rel,.cens+.rel,.rel+.cens,.abps+.abps{margin-top:var(--sec)}
+.dps+.dps,.dp2+.dps,.dps+.dp2{margin-top:var(--sec)}.dps+.dp2,.dp2+.dps{padding-top:0!important}
+.dpbody{padding:var(--sec) 0!important}.dpbody>.dps:first-child{padding-top:0!important}
+.dp2>.dps{padding-top:0!important;padding-bottom:0!important}.dp2{margin:var(--sec) 0}
+.svs{padding:calc(var(--sec)*2) 0!important;margin:var(--sec) 0!important}
+.band{margin:var(--sec) 0!important;padding:var(--sec) 0!important}
+.cencta,.dpcta{margin:var(--sec) 0!important}
+.hero2+section{padding-top:calc(var(--sec)*2)!important}
+footer{margin-top:var(--sec)!important}
+/* heading → content */
+.sh{margin-bottom:var(--head)!important}
+.dg,.cenoth,.relhelp,.cenwhy,.bandg,.flow,.visit,.cond,.cencond,.visprep,.cenprep,.visfac,.visloc,.abpwg,.awg,.gal,.revg,.focus,.tl,.dps .faq,.cens .faq,.chips+.dg,.svg,.cg,.sg,.abpst,.when,.tests{margin-top:var(--head)!important}
+.chips{margin:0 0 var(--head)!important}.chips+.dg{margin-top:0!important}
+.sh+.chips{margin-top:0!important}
+/* card gaps */
+.dg,.cenoth,.relhelp,.cenwhy,.cond,.cencond,.visprep,.cenprep,.visfac,.abpwg,.abpmv,.awg,.gal,.revg,.svg,.cg,.sg,.visq,.visloc,.vis2,.focus{gap:var(--gap)!important}
+.bento{gap:var(--gap)!important}
+.faq{gap:12px!important}
+/* inner card padding */
+.cond div,.cenwhy div,.visprep div,.cenprep div,.abpwg>div,.aw,.rev,.relhelp a{padding-top:24px;padding-bottom:24px}
+.cen .band{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
 </style>
 </head>
 <body>
