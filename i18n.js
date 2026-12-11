@@ -3,6 +3,21 @@
    and back, including text that appears later (forms, lists, dialogs). */
 (function () {
   const BN = {
+    'All specialists': 'সকল বিশেষজ্ঞ', 'Years experience': 'বছরের অভিজ্ঞতা', 'Patients treated': 'রোগী দেখেছেন', 'Patient rating': 'রোগীদের রেটিং',
+    'Book appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন', 'Call hotline': 'হটলাইনে কল করুন', 'Chamber schedule': 'চেম্বারের সময়সূচি', 'Days': 'দিন', 'Time': 'সময়', 'Location': 'অবস্থান',
+    'Consultation fee': 'পরামর্শ ফি', 'Languages': 'ভাষা', 'Bangla': 'বাংলা', 'English': 'ইংরেজি', 'About': 'পরিচিতি', 'Education': 'শিক্ষাগত যোগ্যতা', 'Experience': 'অভিজ্ঞতা',
+    'Awards': 'পুরস্কার', 'Gallery': 'গ্যালারি', 'Reviews': 'রিভিউ', 'FAQ': 'সাধারণ প্রশ্ন', 'Areas of expertise': 'বিশেষ দক্ষতার ক্ষেত্র', 'Awards & memberships': 'পুরস্কার ও সদস্যপদ',
+    'Patient reviews': 'রোগীদের রিভিউ', 'out of 5': '৫-এর মধ্যে', 'Frequently asked questions': 'সাধারণ জিজ্ঞাসা', 'Doctors': 'ডাক্তারগণ',
+    'Sample reviews shown for layout; replace with real, consented patient reviews.': 'লেআউটের জন্য নমুনা রিভিউ দেখানো হয়েছে; রোগীদের সম্মতিসহ আসল রিভিউ দিয়ে বদলে নিন।',
+    'Filter by specialty or search by name, then open a profile to book.': 'বিশেষত্ব দিয়ে ফিল্টার করুন বা নাম লিখে খুঁজুন, তারপর প্রোফাইল খুলে বুক করুন।',
+    "Can\u2019t find your answer? Call our hotline and our team will help you.": 'উত্তর খুঁজে পাচ্ছেন না? আমাদের হটলাইনে কল করুন, আমাদের টিম আপনাকে সাহায্য করবে।',
+    'Ask a question': 'প্রশ্ন করুন',
+    'Do I need an appointment for tests?': 'টেস্টের জন্য কি অ্যাপয়েন্টমেন্ট লাগবে?', 'No. Most blood tests, X-ray and ECG are walk-in. Ultrasound, CT and MRI are faster with a booked time.': 'না। বেশিরভাগ রক্ত পরীক্ষা, এক্স-রে ও ইসিজি সরাসরি এসে করানো যায়। আল্ট্রাসাউন্ড, সিটি ও এমআরআই আগে সময় নিলে দ্রুত হয়।',
+    'When will my report be ready?': 'রিপোর্ট কখন পাব?', 'Most routine blood reports are ready the same day. Imaging reports usually take 2 to 24 hours. We send an SMS when your report is ready.': 'বেশিরভাগ সাধারণ রক্তের রিপোর্ট একই দিনে পাওয়া যায়। ইমেজিং রিপোর্টে সাধারণত ২ থেকে ২৪ ঘণ্টা লাগে। রিপোর্ট তৈরি হলে আমরা এসএমএস পাঠাই।',
+    'Can I collect reports online?': 'অনলাইনে কি রিপোর্ট নেওয়া যায়?', 'Yes. Use the code on your money receipt to download your report, or ask us to email it to you.': 'হ্যাঁ। মানি রিসিটের কোড দিয়ে রিপোর্ট ডাউনলোড করুন, অথবা ইমেইলে পাঠাতে বলুন।',
+    'Do you collect samples from home?': 'বাসা থেকে কি নমুনা সংগ্রহ করেন?', 'Yes. Book home sample collection by phone. A trained technologist visits your home at the time you choose.': 'হ্যাঁ। ফোনে হোম স্যাম্পল কালেকশন বুক করুন। আপনার পছন্দের সময়ে একজন প্রশিক্ষিত টেকনোলজিস্ট বাসায় যাবেন।',
+    'What are the doctor chamber hours?': 'ডাক্তারদের চেম্বারের সময় কখন?', "Specialist chambers run every day in the morning and evening. Each doctor\u2019s profile shows their days and times.": 'বিশেষজ্ঞদের চেম্বার প্রতিদিন সকাল ও সন্ধ্যায় চলে। প্রত্যেক ডাক্তারের প্রোফাইলে তাঁর দিন ও সময় দেওয়া আছে।',
+    'Which payment methods do you accept?': 'কী কী মাধ্যমে পেমেন্ট করা যায়?', 'Cash, cards and mobile banking are all accepted at the front desk.': 'ফ্রন্ট ডেস্কে নগদ, কার্ড ও মোবাইল ব্যাংকিং সব গ্রহণ করা হয়।',
     'Why patients choose us': 'রোগীরা কেন আমাদের বেছে নেন', 'Find the right specialist centre': 'আপনার প্রয়োজনের বিশেষায়িত সেন্টার খুঁজুন',
     'Meet our specialist doctors': 'আমাদের বিশেষজ্ঞ ডাক্তারদের সাথে পরিচিত হন', 'What our patients say': 'রোগীরা যা বলেন', 'Our partners': 'আমাদের অংশীদার',
     'Tests and services we offer': 'আমাদের পরীক্ষা ও সেবাসমূহ', 'Get the Verdant Care app': 'ভার্ড্যান্ট কেয়ার অ্যাপ ডাউনলোড করুন',
@@ -197,10 +212,16 @@
   };
   const DIG = '০১২৩৪৫৬৭৮৯';
   const num = s => s.replace(/\d/g, d => DIG[d]);
+  Object.assign(BN, window.BN_EXTRA || {});
   const lower = {}; for (const k in BN) lower[k.toLowerCase()] = BN[k];
   const look = s => BN[s] ?? lower[s.toLowerCase()];
   const shortName = s => { for (const k in BN) if (k.startsWith('Dr. ') && k.split(' ').slice(0, 2).join(' ') === s) return BN[k].split(' ').slice(0, 2).join(' '); return null; };
   const RULES = [
+    [/^[\d.,+%:\s–-]+$/, m => num(m[0])],
+    [/^(\d{4}) – now$/, m => `${num(m[1])} – বর্তমান`],
+    [/^About (Dr\. .+)$/, m => `${tr(m[1]) || m[1]}-এর পরিচিতি`],
+    [/^More (.+) specialists$/, m => `আরও ${tr(m[1]) || m[1]} বিশেষজ্ঞ`],
+    [/^Book a consultation with (Dr\. .+)$/, m => `${tr(m[1]) || m[1]}-এর সাথে পরামর্শ বুক করুন`],
     [/^(\d+) years experience$/, m => `${num(m[1])} বছরের অভিজ্ঞতা`],
     [/^Clinics (.+)$/, m => `চেম্বার ${tr(m[1]) || m[1]}`],
     [/^Book with (Dr\. \S+ \S+)$/, m => `${shortName(m[1]) || m[1]}-এর অ্যাপয়েন্টমেন্ট নিন`],
